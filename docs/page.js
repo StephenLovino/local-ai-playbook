@@ -73,6 +73,17 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", asyn
   setTimeout(() => b.textContent = "Copy prompt", 2200);
 }));
 
+// Nothing is loaded from YouTube until someone presses play.
+document.querySelectorAll(".shorts [data-v]").forEach(a => a.addEventListener("click", e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || a.querySelector("iframe")) return;
+  e.preventDefault();
+  document.querySelectorAll(".shorts iframe").forEach(f => f.remove());
+  const f = document.createElement("iframe");
+  f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.v}?autoplay=1&playsinline=1&rel=0`;
+  f.title = a.textContent.trim(); f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.referrerPolicy = "strict-origin-when-cross-origin";
+  a.querySelector("span").append(f);
+}));
+
 const shown = { year: 0 };
 function sums() {
   const v = id => Math.max(0, parseFloat($(id).value) || 0), cur = $("cur").value;
@@ -96,6 +107,9 @@ if (!calm) {
 
   gsap.from(".show", { xPercent: 45, rotation: 7, ease: "none", scrollTrigger: { trigger: ".pick", start: "top bottom", end: "top 5%", scrub: .8 } });
   gsap.fromTo(".start img", { yPercent: -9 }, { yPercent: 9, ease: "none", scrollTrigger: { trigger: ".start", scrub: true } });
+  gsap.fromTo(".nologo .bar", { strokeDasharray: "1 1", strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .55, ease: "power4.in", scrollTrigger: { trigger: ".nologo", start: "top 55%", toggleActions: "play none none reverse" } });
+  gsap.utils.toArray(".cards picture").forEach(c => gsap.from(c, { rotationX: -32, y: 30, transformOrigin: "50% 0%", ease: "none", scrollTrigger: { trigger: c, start: "top bottom", end: "top 45%", scrub: .6 } }));
+  if (innerWidth > 820) gsap.from(".shorts li", { y: i => 70 + i * 70, ease: "none", scrollTrigger: { trigger: ".shorts ul", start: "top bottom", end: "top 25%", scrub: .8 } });
   gsap.fromTo(".waste img", { yPercent: -10 }, { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".waste", scrub: true } });
   const n = { v: 0 }; gsap.to(n, { v: 62, ease: "none", onUpdate: () => { $("tonnes").textContent = Math.round(n.v); }, scrollTrigger: { trigger: ".waste", start: "top 70%", end: "top 5%", scrub: .5 } });
   gsap.from("footer .mark i", { xPercent: 30, ease: "none", scrollTrigger: { trigger: "footer", start: "top bottom", end: "bottom bottom", scrub: .8 } });

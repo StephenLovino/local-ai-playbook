@@ -41,3 +41,4 @@ The code and guides are [MIT](LICENSE). The website also contains work by others
  The AI models have their own licences; each guide links to them.
 
 Made by [Stephen Lovino](https://github.com/StephenLovino). I test this stuff so you don't have to.
+- **Logos and brand names** belong to their owners. This project isn't affiliated with any of them.
