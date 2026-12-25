@@ -1,0 +1,105 @@
+const $ = id => document.getElementById(id), root = document.documentElement;
+const calm = root.classList.contains("flat"), gsap = window.gsap; gsap.registerPlugin(window.ScrollTrigger);
+
+// Speeds come from the measured table in qwen4-local-setup.
+const CARDS = [
+  { img: "laptop", title: "A laptop can still chat",
+    text: "With 16 GB of RAM or more, a local AI runs on the processor. It's slow, but private and free to try.",
+    can: { Chat: "Yes, about 8–15 tokens a second (estimate)", Code: "Too slow for big projects", Voice: "Not tested", Video: "Use Google Flow" } },
+  { img: "gtx-1660-ti", title: "Good for everyday chat",
+    text: "This is a GTX 1660 Ti. Most of the model sits in your PC's memory, so have at least 16 GB of RAM.",
+    can: { Chat: "Yes, about 8–30 tokens a second (estimate)", Code: "Small scripts, with patience", Voice: "Probably too small", Video: "Use Google Flow" } },
+  { img: "rtx-3070", title: "A solid chat machine",
+    text: "Cards like this RTX 3070 or an RTX 4060, with 32 GB of RAM.",
+    can: { Chat: "Yes, about 30 tokens a second (measured)", Code: "Small jobs. Big projects load slowly", Voice: "Should fit, not tested", Video: "Not tested. Google Flow works" } },
+  { img: "rtx-3060", title: "Fast enough to code with",
+    text: "Cards like this RTX 3060 12 GB or an RTX 4070, with 32 GB of RAM.",
+    can: { Chat: "Yes, about 70 tokens a second (simulated on a larger card)", Code: "Yes, everyday work", Voice: "Should fit, not tested", Video: "Not tested. Google Flow works" } },
+  { img: "rtx-5060-ti", title: "This one does it all",
+    text: "Cards like this RTX 5060 Ti 16 GB or an RTX 4080. It's what I use and test on.",
+    can: { Chat: "Yes, about 130–150 tokens a second (measured)", Code: "Yes, up to about 240 tokens a second (measured)", Voice: "Yes, tested", Video: "Yes, tested. A 3-second shot takes about 5 minutes" } },
+  { img: "rtx-3090", title: "You have room to spare",
+    text: "Cards like this RTX 3090 or an RTX 4090. They fit larger, more precise models.",
+    can: { Chat: "Yes, 300 or more tokens a second (reported by others)", Code: "Yes", Voice: "Should work, not tested", Video: "Should work, not tested" } },
+];
+
+let picked = 4;
+function facts(c) {
+  $("r-title").textContent = c.title; $("r-text").textContent = c.text;
+  $("r-can").replaceChildren(...Object.entries(c.can).map(([k, v]) => { const li = document.createElement("li"), b = document.createElement("b"), s = document.createElement("span"); b.textContent = k; s.textContent = v; li.append(b, s); return li; }));
+}
+document.querySelector(".sizes").addEventListener("change", e => {
+  const up = +e.target.value > picked ? 1 : -1, c = CARDS[picked = +e.target.value], old = document.querySelector(".show img:last-child"); facts(c);
+  const img = new Image(); img.alt = ""; img.src = `img/${c.img}.webp`;
+  img.decode().catch(() => {}).then(() => {
+    if (CARDS[picked] !== c) return;
+    const box = document.querySelector(".show"); [...box.children].forEach(x => x !== old && x.remove()); box.append(img);
+    if (calm) return old.remove();
+    gsap.to(old, { yPercent: -70 * up, rotationX: 50 * up, rotation: -8 * up, autoAlpha: 0, duration: .5, ease: "power2.in", overwrite: true, onComplete: () => old.remove() });
+    gsap.fromTo(img, { yPercent: 80 * up, rotationX: -55 * up, rotation: 10 * up, scale: .8, autoAlpha: 0 }, { yPercent: 0, rotationX: 0, rotation: 0, scale: 1, autoAlpha: 1, duration: 1, delay: .22, ease: "expo.out" });
+    gsap.from("#r-can li", { x: 40, autoAlpha: 0, stagger: .05, duration: .6, ease: "power3.out" });
+  });
+});
+facts(CARDS[picked]);
+
+let layer = 1;
+function scene(k) {
+  const box = document.querySelector(".scene"), old = box.querySelector(".now"), img = box.querySelector(`[data-k=${k}]`); if (old === img) return;
+  img.loading = "eager"; old.classList.remove("now"); img.classList.add("now"); if (calm) return;
+  gsap.killTweensOf([old, img]); gsap.set(old, { visibility: "visible" });
+  gsap.fromTo(img, { zIndex: ++layer, clipPath: "inset(100% 0 0 0)", scale: 1.25 }, { clipPath: "inset(0% 0 0 0)", scale: 1, duration: 1, ease: "expo.inOut", onComplete: () => old.classList.contains("now") || gsap.set(old, { clearProps: "all" }) });
+  gsap.to(old, { yPercent: -18, duration: 1, ease: "expo.inOut" }); gsap.set(img, { yPercent: 0 });
+}
+const tabs = [...document.querySelectorAll("[role=tab]")];
+function open(t, focus) {
+  scene(t.id.slice(2));
+  tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $(x.getAttribute("aria-controls")).hidden = !on; });
+  if (focus) t.focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => { open(t); history.replaceState(null, "", "#" + t.id.slice(2)); });
+  t.addEventListener("keydown", e => {
+    const to = { ArrowDown: i + 1, ArrowUp: i - 1, ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); open(tabs[(to + tabs.length) % tabs.length], true); }
+  });
+});
+function fromLink() { const t = $("t-" + location.hash.slice(1)); if (t) { open(t); $("do").scrollIntoView(); } }     // so other pages can link to #video, #image, #voice, #code
+addEventListener("hashchange", fromLink); fromLink();
+
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+  const q = b.parentNode.querySelector("blockquote");
+  try { await navigator.clipboard.writeText(q.textContent); b.textContent = "Copied"; }
+  catch { getSelection().selectAllChildren(q); b.textContent = "Selected, now copy it"; }
+  setTimeout(() => b.textContent = "Copy prompt", 2200);
+}));
+
+const shown = { year: 0 };
+function sums() {
+  const v = id => Math.max(0, parseFloat($(id).value) || 0), cur = $("cur").value;
+  const money = (n, d) => cur + Math.abs(n).toLocaleString("en", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const el = v("watt") / 1000 * Math.min(24, v("hrs")) * 30.4 * v("kwh"), keep = v("sub") - el, put = () => { $("o-year").textContent = money(shown.year, 0); };
+  $("o-text").textContent = `${keep >= 0 ? "saved a year" : "more a year than the subscription"}. Electricity would cost about ${money(el, 2)} a month.`;
+  if (calm) { shown.year = keep * 12; put(); } else gsap.to(shown, { year: keep * 12, duration: .9, ease: "power3.out", overwrite: true, onUpdate: put });
+}
+$("calc").addEventListener("input", sums); $("calc").addEventListener("submit", e => e.preventDefault()); sums();
+
+if (!calm) {
+  gsap.from(".hero h1 b", { yPercent: 115, rotation: 3, transformOrigin: "0 100%", duration: 1.3, stagger: .1, ease: "expo.out" });
+  gsap.from(".hero aside", { autoAlpha: 0, duration: 1.2, delay: .7 });
+
+  const [a, b, c] = document.querySelectorAll(".chip p");
+  gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".chip", start: "top top", end: "+=260%", pin: true, scrub: .8 } })
+    .fromTo(".chip .far", { scale: .72, rotation: -14 }, { scale: 3.4, rotation: 6, duration: 6, ease: "power2.in" }, 0)
+    .to(a, { autoAlpha: 0, y: -60, duration: .6 }, 1.9).fromTo(b, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: .6 }, 2.5)
+    .fromTo(".chip .close", { autoAlpha: 0, scale: 1.05 }, { autoAlpha: 1, duration: 1.6 }, 4).to(".chip .close", { scale: 1.75, rotation: 4, duration: 5, ease: "power1.in" }, 4)
+    .to(b, { autoAlpha: 0, y: -60, duration: .6 }, 5.2).fromTo(c, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: .6 }, 5.8).to({}, { duration: .4 });
+
+  gsap.from(".show", { xPercent: 45, rotation: 7, ease: "none", scrollTrigger: { trigger: ".pick", start: "top bottom", end: "top 5%", scrub: .8 } });
+  gsap.fromTo(".start img", { yPercent: -9 }, { yPercent: 9, ease: "none", scrollTrigger: { trigger: ".start", scrub: true } });
+  gsap.fromTo(".waste img", { yPercent: -10 }, { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".waste", scrub: true } });
+  const n = { v: 0 }; gsap.to(n, { v: 62, ease: "none", onUpdate: () => { $("tonnes").textContent = Math.round(n.v); }, scrollTrigger: { trigger: ".waste", start: "top 70%", end: "top 5%", scrub: .5 } });
+  gsap.from("footer .mark i", { xPercent: 30, ease: "none", scrollTrigger: { trigger: "footer", start: "top bottom", end: "bottom bottom", scrub: .8 } });
+
+  import("./hero.js").then(h => h.start()).catch(e => { console.warn("The 3D card could not start, so its photo is shown.", e); $("stage").remove(); document.querySelector(".still").style.display = "block"; });
+  document.fonts.ready.then(() => ScrollTrigger.refresh()); addEventListener("load", () => { ScrollTrigger.refresh(); if (location.hash.length > 1) (document.getElementById(location.hash.slice(1)) || ($("t" + location.hash.replace("#", "-")) && $("do")))?.scrollIntoView(); });
+}

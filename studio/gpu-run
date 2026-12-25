@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Run one GPU job at a time.
+
+  gpu-run [--evict [MODEL]] [--wait S] -- command args...
+  gpu-run --status
+
+Takes the shared lock, unloads the router's LLM if allowed, waits until the card is free, runs the
+command, and lets go when it exits. The LLM router refuses to load a model while the lock is held.
+
+Without --evict it never unloads a loaded model: it exits 3 and says which one is loaded.
+"--evict MODEL" only unloads that router model (its key in /router/status), "--evict" any.
+Exit codes: the command's own, or 3 = model loaded, 4 = lock or card still busy, 5 = router problem,
+6 = started inside another gpu-run or the video queue, which already hold the card.
+"""
+import argparse, fcntl, json, os, signal, subprocess, sys, time, urllib.error, urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))      # python3 -I leaves this folder out
+from settings import FREE_MIB, HELD, LOCK, ROUTER
+
+
+def say(msg): print(f"gpu-run: {msg}", file=sys.stderr, flush=True)
+
+
+def router(path, method="GET", timeout=10):
+    """The router's status, or None when no router is running."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(ROUTER + path, method=method), timeout=timeout) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        say(f"router answered {e.code} on {path}"); sys.exit(5)
+    except urllib.error.URLError as e:
+        if isinstance(e.reason, ConnectionRefusedError): return None
+        say(f"router problem on {path}: {e.reason}"); sys.exit(5)
+    except (OSError, ValueError) as e:
+        say(f"router problem on {path}: {e}"); sys.exit(5)
+
+
+def used_mib():
+    out = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
+                         capture_output=True, text=True, timeout=10, check=True).stdout
+    return int(out.split()[0])
+
+
+def try_lock(f):
+    try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); return True
+    except BlockingIOError: return False
+
+
+def holder(f):
+    f.seek(0); return f.read().strip() or "another job"
+
+
+def main():
+    p = argparse.ArgumentParser(usage=__doc__)
+    p.add_argument("--evict", nargs="?", const="*"); p.add_argument("--wait", type=float, default=900)
+    p.add_argument("--status", action="store_true"); p.add_argument("cmd", nargs=argparse.REMAINDER)
+    a = p.parse_args()
+    cmd = a.cmd[1:] if a.cmd[:1] == ["--"] else a.cmd
+    os.makedirs(os.path.dirname(LOCK), exist_ok=True)
+    f = open(LOCK, "a+")
+    if a.status:
+        free = try_lock(f)
+        print(json.dumps({"job": None if free else holder(f), "llm": (router("/router/status") or {}).get("active"),
+                          "used_mib": used_mib()})); return 0
+    if not cmd: p.error("no command given")
+    if os.environ.get(HELD):
+        say(f"the card is already ours ({os.environ[HELD]}); waiting for it here would never end. Run the command without gpu-run.")
+        return 6
+
+    t0, told = time.time(), False
+    while not try_lock(f):
+        if not told: say(f"waiting for: {holder(f)}"); told = True
+        if time.time() - t0 > a.wait: say(f"gave up after {a.wait:.0f}s"); return 4
+        time.sleep(.5)
+    f.seek(0); f.truncate(); f.write(f"{os.path.basename(cmd[0])} {' '.join(cmd[1:3])} (pid {os.getpid()})"); f.flush()
+    try:
+        s = router("/router/status")
+        if s and s.get("active"):
+            if a.evict not in ("*", s["active"]):
+                say(f"{s['title']} is loaded. Not unloading it without --evict."); return 3
+            say(f"unloading {s['title']} (waits for running requests)")
+            router("/router/stop", "POST", timeout=max(60, a.wait))
+        t1 = time.time()
+        while (used := used_mib()) > FREE_MIB:
+            if time.time() - t1 > 60: say(f"card still has {used} MiB in use by something else"); return 4
+            time.sleep(1)
+        # the child keeps the lock's descriptor, so the turn lasts even if this wrapper is killed
+        child = subprocess.Popen(cmd, pass_fds=[f.fileno()], env=os.environ | {HELD: f"gpu-run, pid {os.getpid()}"})
+        for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+            signal.signal(sig, lambda n, _: child.poll() is None and child.send_signal(n))
+        code = child.wait()
+        return 128 - code if code < 0 else code
+    finally:
+        f.seek(0); f.truncate(); f.close()
+
+
+if __name__ == "__main__": sys.exit(main())

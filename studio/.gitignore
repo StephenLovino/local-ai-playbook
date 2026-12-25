@@ -1,0 +1,16 @@
+# yours, not the project's
+settings.json
+refs/*
+!refs/README.md
+out/
+
+# models and environments
+VoxCPM2/
+*.safetensors
+*.gguf
+.venv/
+.venv-checks/
+
+__pycache__/
+*.log
+.DS_Store

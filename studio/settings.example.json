@@ -1,0 +1,13 @@
+{
+  "comfy_dir": "~/ComfyUI",
+  "fitq_dir": "",
+  "python_headers": "",
+  "voice_model": "VoxCPM2",
+  "router_url": "http://127.0.0.1:8092",
+  "comfy_port": 8199,
+  "other_comfy_url": "http://127.0.0.1:8188",
+  "lock": "~/.local/state/gpu-turn.lock",
+  "free_mib": 2500,
+  "quiet_seconds": 15,
+  "card_wait_seconds": 900
+}

@@ -1,0 +1,22 @@
+{
+ "ref": "refs/voice.wav",
+ "prompt": "refs/voice.wav",
+ "prompt_text": "The exact words spoken in refs/voice.wav.",
+ "lines": [
+  {
+   "id": "a",
+   "text": "Okay so I fell asleep waiting for a render, and I woke up in another world.",
+   "max_s": 5.0
+  },
+  {
+   "id": "b",
+   "text": "Everybody else here gets a holy sword. I got my graphics card.",
+   "max_s": 4.5
+  },
+  {
+   "id": "c",
+   "text": "Load Basalt again? Yeah. Obviously.",
+   "max_s": 3.0
+  }
+ ]
+}

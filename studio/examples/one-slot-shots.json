@@ -1,0 +1,139 @@
+{
+ "jobs": [
+  {
+   "name": "os-01",
+   "image": "out/anim/one-slot/k1.png",
+   "seconds": 3.04,
+   "steps": 8,
+   "seed": 1,
+   "mp": 0.7,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D anime film. Modern theatrical 2D anime film look: confident hand-drawn ink lines with varied weight, crisp two-tone cel shading with soft rim light, rich painted colour, warm fantasy adventure mood. Not chibi, not 3D, not photoreal, no text, no captions, no logos, no watermarks. The same sleeping young man as in <Picture 1>, on-model, one continuous take with no cuts. He stays asleep with his head on his folded arms, his back rising and falling slowly with deep breaths. The cold blue monitor light on his hair pulses slowly brighter, then at the very end swells to a bright glow that spills over the desk. City lights twinkle outside. The camera pushes in very slowly. No new objects, no other people, no text.\n\noverall_soundscape: Quiet night room, slow sleeping breath, a soft computer fan hum that rises at the end.\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "name": "os-02",
+   "image": "out/anim/one-slot/k2.png",
+   "seconds": 3.75,
+   "steps": 8,
+   "seed": 1,
+   "mp": 0.7,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D anime film. Modern theatrical 2D anime film look: confident hand-drawn ink lines with varied weight, crisp two-tone cel shading with soft rim light, rich painted colour, warm fantasy adventure mood. Not chibi, not 3D, not photoreal, no text, no captions, no logos, no watermarks. The same young man in the maroon hoodie as in <Picture 1>, on-model, one continuous take with no cuts. He sits in the golden grass seen from behind, turns his head slowly from left to right, then tilts it up to the two moons. The grass ripples in long waves of wind, clouds drift, the waterfalls pour from the floating rocks, which bob very slightly. The camera rises and pulls back slowly to show how big the world is. The two moons do not move. No new objects, no other people, no text.\n\noverall_soundscape: Warm wind through tall grass, distant waterfalls, a few strange birds.\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "name": "os-03",
+   "image": "out/anim/one-slot/k3.png",
+   "seconds": 4.45,
+   "steps": 8,
+   "seed": 1,
+   "mp": 0.7,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D anime film. Modern theatrical 2D anime film look: confident hand-drawn ink lines with varied weight, crisp two-tone cel shading with soft rim light, rich painted colour, warm fantasy adventure mood. Not chibi, not 3D, not photoreal, no text, no captions, no logos, no watermarks. The same young man as in <Picture 1>, on-model, one continuous take with no cuts. He looks down at the graphics card on his forearm. 0-1.5 s: its two fans start to spin, faster and faster, and blow his hair back a little. 1.5-3 s: he blinks and raises one eyebrow. 3-4.4 s: his shoulders drop in a silent sigh. He does not speak, his mouth stays closed. Static camera, grass moving behind him. No new objects, no other people, no text.\n\noverall_soundscape: Soft wind, a small computer fan spinning up to a whirr, one short sigh.\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "name": "os-04",
+   "image": "out/anim/one-slot/k4.png",
+   "seconds": 5.16,
+   "steps": 8,
+   "seed": 1,
+   "mp": 0.7,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D anime film. Modern theatrical 2D anime film look: confident hand-drawn ink lines with varied weight, crisp two-tone cel shading with soft rim light, rich painted colour, warm fantasy adventure mood. Not chibi, not 3D, not photoreal, no text, no captions, no logos, no watermarks. The same young man and the same small stone golem as in <Picture 1>, on-model, one continuous take with no cuts. 0-1.5 s: ribbons of amber light swirl around the golem and sink into the gaps between his stones, which glow brighter. 1.5-3 s: the golem opens his big round amber eyes fully and looks up. 3-5 s: he lifts one short stone arm and waves cheerfully at the camera, while the man behind him breaks into an amazed smile. They do not speak. Static low camera. One man and one golem only. No new objects, no other people, no text.\n\noverall_soundscape: Magical shimmering chimes, small stones clicking together, a gentle breeze.\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "name": "os-05",
+   "image": "out/anim/one-slot/k5.png",
+   "seconds": 3.04,
+   "steps": 8,
+   "seed": 1,
+   "mp": 0.7,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D anime film. Modern theatrical 2D anime film look: confident hand-drawn ink lines with varied weight, crisp two-tone cel shading with soft rim light, rich painted colour, warm fantasy adventure mood. Not chibi, not 3D, not photoreal, no text, no captions, no logos, no watermarks. The same young man and the same small stone golem as in <Picture 1>, on-model, one continuous take with no cuts. The golem taps the map twice with his thin stick, then looks up at the man. The man leans closer to the map and nods several times, impressed. The campfire flickers behind them and warm light moves over both. They do not speak. The camera pushes in slowly. One man and one golem only. No new objects, no other people, no text.\n\noverall_soundscape: Crackling campfire, crickets, two light taps of wood on stone.\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "name": "os-06",
+   "image": "out/anim/one-slot/k6.png",
+   "seconds": 5.16,
+   "steps": 8,
+   "seed": 1,
+   "mp": 0.7,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D anime film. Modern theatrical 2D anime film look: confident hand-drawn ink lines with varied weight, crisp two-tone cel shading with soft rim light, rich painted colour, warm fantasy adventure mood. Not chibi, not 3D, not photoreal, no text, no captions, no logos, no watermarks. The same young man and the same small stone golem as in <Picture 1>, on-model, one continuous take with no cuts. 0-2 s: the man swings the glowing cyan sword in a small happy arc in front of him and holds it up again, grinning. 0-4 s: beside him the golem breaks apart into bright amber sparks from his feet upward, waving his raised arm in protest, his eyes wide, until only sparks are left where he stood. 4-5 s: the man looks down at the empty spot, and his grin fades. They do not speak. Static camera, sunbeams and leaves moving. No new objects, no other people, no text.\n\noverall_soundscape: A humming energy sword whoosh, crackling sparks that fade, forest birds.\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "name": "os-07",
+   "image": "out/anim/one-slot/k7.png",
+   "seconds": 2.33,
+   "steps": 8,
+   "seed": 1,
+   "mp": 0.7,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D anime film. Modern theatrical 2D anime film look: confident hand-drawn ink lines with varied weight, crisp two-tone cel shading with soft rim light, rich painted colour, warm fantasy adventure mood. Not chibi, not 3D, not photoreal, no text, no captions, no logos, no watermarks. The same small stone golem as in <Picture 1>, on-model, one continuous take with no cuts. He stands with his arms crossed, glaring straight into the camera. He taps one foot three times, impatient, then blinks once, very slowly, and keeps glaring. The rest of his body stays still. A last few amber sparks drift away. Static camera. No people. No new objects, no other people, no text.\n\noverall_soundscape: Three small stone foot taps, quiet forest.\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "name": "os-08",
+   "image": "out/anim/one-slot/k8.png",
+   "seconds": 3.75,
+   "steps": 8,
+   "seed": 1,
+   "mp": 0.7,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D anime film. Modern theatrical 2D anime film look: confident hand-drawn ink lines with varied weight, crisp two-tone cel shading with soft rim light, rich painted colour, warm fantasy adventure mood. Not chibi, not 3D, not photoreal, no text, no captions, no logos, no watermarks. The same colossal dragon as in <Picture 1>, on-model, one continuous take with no cuts. 0-1.5 s: it descends out of the red clouds toward the village with one heavy beat of its huge wings, smoke and ash blown aside. 1.5-3.7 s: it opens its jaws and roars, the red cracks in its scales flaring brighter. Its shadow slides over the roofs. The camera shakes slightly on the roar. One dragon with one head, no people. No new objects, no other people, no text.\n\noverall_soundscape: One enormous wing beat, then a deep, terrifying roar echoing over a valley.\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "name": "os-09",
+   "image": "out/anim/one-slot/k9.png",
+   "seconds": 3.75,
+   "steps": 8,
+   "seed": 1,
+   "mp": 0.7,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D anime film. Modern theatrical 2D anime film look: confident hand-drawn ink lines with varied weight, crisp two-tone cel shading with soft rim light, rich painted colour, warm fantasy adventure mood. Not chibi, not 3D, not photoreal, no text, no captions, no logos, no watermarks. The same young man as in <Picture 1>, on-model, one continuous take with no cuts. He holds his left arm up to the red sky. 0-1.5 s: white light on the graphics card flares, sputters and flickers. 1.5-2.2 s: it dies completely and the card goes dark with a wisp of smoke. 2.2-3.7 s: he lowers his arm a little and stares at the dark card, breathing fast, afraid. He does not speak. Hot wind blows his hair and hoodie, embers fly past. The camera pushes in slowly. No new objects, no other people, no text.\n\noverall_soundscape: Electric crackle that sputters out, hot wind, fast breathing.\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "name": "os-10",
+   "image": "out/anim/one-slot/k10.png",
+   "seconds": 4.45,
+   "steps": 8,
+   "seed": 1,
+   "mp": 0.7,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D anime film. Modern theatrical 2D anime film look: confident hand-drawn ink lines with varied weight, crisp two-tone cel shading with soft rim light, rich painted colour, warm fantasy adventure mood. Not chibi, not 3D, not photoreal, no text, no captions, no logos, no watermarks. The same young man and the same small stone golem as in <Picture 1>, on-model, one continuous take with no cuts. Quiet and tender, very little movement. The golem keeps one small stone hand on the graphics card, looks up at the man and slowly nods once. The man looks at him and slowly shakes his head a little, his eyes sad. The golem gently pats the card twice. They do not speak, the man's mouth stays closed. Embers drift past. The camera pushes in very slowly. One man and one golem only. No new objects, no other people, no text.\n\noverall_soundscape: Low distant wind, two soft taps of stone on metal.\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "name": "os-11",
+   "image": "out/anim/one-slot/k11.png",
+   "seconds": 3.04,
+   "steps": 8,
+   "seed": 1,
+   "mp": 0.7,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D anime film. Modern theatrical 2D anime film look: confident hand-drawn ink lines with varied weight, crisp two-tone cel shading with soft rim light, rich painted colour, warm fantasy adventure mood. Not chibi, not 3D, not photoreal, no text, no captions, no logos, no watermarks. The same young man and the same small stone golem as in <Picture 1>, on-model, one continuous take with no cuts. The golem slowly dissolves into hundreds of soft amber sparks from his feet upward, the sparks rising past the man's face. The golem's round amber eye stays until last, then it goes too. The man keeps his eyes shut and his head bowed, and does not move. Slow and silent. Static camera. No new objects, no other people, no text.\n\noverall_soundscape: Near silence, only a faint shimmer of tiny sparks.\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "name": "os-12",
+   "image": "out/anim/one-slot/k12.png",
+   "seconds": 4.45,
+   "steps": 8,
+   "seed": 1,
+   "mp": 0.7,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D anime film. Modern theatrical 2D anime film look: confident hand-drawn ink lines with varied weight, crisp two-tone cel shading with soft rim light, rich painted colour, warm fantasy adventure mood. Not chibi, not 3D, not photoreal, no text, no captions, no logos, no watermarks. The same colossal dragon and the same white beam of light as in <Picture 1>, on-model, one continuous take with no cuts. 0-1.5 s: the white beam from the hill grows wider and brighter and strikes the dragon's chest, and white cracks of light spread across its body and wings. 1.5-3 s: the dragon throws its head back and burns away into glowing ash from the chest outward. 3-4.4 s: a silent ring of white light spreads through the clouds and pushes them apart, ash drifting down. The camera shakes at the hit. One dragon only. No new objects, no other people, no text.\n\noverall_soundscape: A deep rising hum, one massive thunderous impact, then a long echo and falling ash.\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "name": "os-13",
+   "image": "out/anim/one-slot/k13.png",
+   "seconds": 3.04,
+   "steps": 8,
+   "seed": 1,
+   "mp": 0.7,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D anime film. Modern theatrical 2D anime film look: confident hand-drawn ink lines with varied weight, crisp two-tone cel shading with soft rim light, rich painted colour, warm fantasy adventure mood. Not chibi, not 3D, not photoreal, no text, no captions, no logos, no watermarks. The same young man as in <Picture 1>, on-model, one continuous take with no cuts. Almost still. He sits on the hilltop, seen from behind, and slowly lowers his head to look at the dark graphics card on his arm. The mist in the valley drifts, the grass moves a little in a light wind. Static camera, wide and lonely. No new objects, no other people, no text.\n\noverall_soundscape: Very quiet morning wind, nothing else.\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "name": "os-14",
+   "image": "out/anim/one-slot/k14.png",
+   "seconds": 4.45,
+   "steps": 8,
+   "seed": 1,
+   "mp": 0.7,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D anime film. Modern theatrical 2D anime film look: confident hand-drawn ink lines with varied weight, crisp two-tone cel shading with soft rim light, rich painted colour, warm fantasy adventure mood. Not chibi, not 3D, not photoreal, no text, no captions, no logos, no watermarks. The same young man as in <Picture 1>, on-model, one continuous take with no cuts. 0-0.8 s: he jerks upright with a startled gasp and rocks back in his chair. 0.8-2.5 s: he looks quickly down at his empty forearm, then around the room. 2.5-4.4 s: he turns back to the monitor and leans slowly toward it, his face softening, as the light from the screen on his face changes from cold blue to warm amber. He does not speak. Static camera. No new objects, no other people, no text.\n\noverall_soundscape: A sharp gasp, a creaking office chair, quiet morning city, a soft computer chime.\n\nnon_diegetic_music: N/A"
+  },
+  {
+   "name": "os-15",
+   "image": "out/anim/one-slot/k15.png",
+   "seconds": 3.75,
+   "steps": 8,
+   "seed": 1,
+   "mp": 0.7,
+   "prompt": "integrated_multimodal_description: [Shot 1] 2D anime film. Modern theatrical 2D anime film look: confident hand-drawn ink lines with varied weight, crisp two-tone cel shading with soft rim light, rich painted colour, warm fantasy adventure mood. Not chibi, not 3D, not photoreal, no text, no captions, no logos, no watermarks. The same young man seen from behind and the same small stone golem behind the monitor as in <Picture 1>, on-model, one continuous take with no cuts. 0-1 s: the golem blinks at the man over the top edge of the monitor. 1-3.7 s: he lifts one small stone hand and waves happily, tilting his mossy head. The man's shoulders shake with a small quiet laugh. The amber light from the plain blank screen grows warmer and fills the room. The screen stays completely blank. They do not speak. Static camera. Exactly one monitor. No new objects, no other people, no text.\n\noverall_soundscape: A soft warm hum, two tiny clicks of stone, one quiet laugh.\n\nnon_diegetic_music: N/A"
+  }
+ ]
+}

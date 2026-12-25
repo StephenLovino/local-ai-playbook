@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Local AI Playbook: put your old graphics card to work</title>
+<meta name="description" content="You have a local AI running. Now what? Free guides to make videos, images and narration, and to code, on the graphics card you already own.">
+<meta property="og:title" content="The Local AI Playbook">
+<meta property="og:description" content="Put your old graphics card to work: video, images, your voice and code, on hardware you already own.">
+<meta property="og:image" content="https://stephenlovino.github.io/local-ai-playbook/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#78102e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2378102e'/%3E%3Crect x='5' y='10' width='22' height='12' rx='2' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ffb545'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Inter-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("flat")</script>
+</head>
+<body>
+<a class="skip" href="#do">Skip to the guides</a>
+
+<header class="hero">
+ <div class="top">
+  <a class="mark" href="#">Hey<i>Stephen</i></a>
+  <nav aria-label="Main"><a href="#pick">Your card</a><a href="#start">Getting started</a><a href="#do">What to do with it</a><a href="https://github.com/StephenLovino/local-ai-playbook">GitHub</a></nav>
+ </div>
+ <h1><span><b>Put your old</b></span> <span><b>graphics card</b></span> <span><b>to work.</b></span></h1>
+ <img class="still" src="img/rtx-3060-small.webp" alt="" loading="lazy">
+ <canvas id="stage" aria-hidden="true"></canvas>
+ <aside><p>It can code, make videos and speak in your voice. That could mean one less AI subscription.</p>
+ <button id="hint">Go on, wipe the dust off.</button></aside>
+</header>
+
+<main>
+<section class="chip" aria-label="Inside the card">
+ <img class="far" src="img/chip.webp" alt="The bare chip of a GTX 1080 Ti, its circuits shining blue, purple and red">
+ <img class="close" src="img/chip-close.webp" alt="">
+ <p>This is the chip inside a GTX 1080 Ti.</p>
+ <p>In 2017, it was built to draw games.</p>
+ <p>Today, it can also run an AI.</p>
+</section>
+
+<section class="pick" id="pick">
+ <h2>What's in your PC?</h2>
+ <fieldset class="sizes" aria-label="Graphics memory">
+  <label><input type="radio" name="card" value="0">No card</label>
+  <label><input type="radio" name="card" value="1">6 GB or less</label>
+  <label><input type="radio" name="card" value="2">8 GB</label>
+  <label><input type="radio" name="card" value="3">12 GB</label>
+  <label><input type="radio" name="card" value="4" checked>16 GB</label>
+  <label><input type="radio" name="card" value="5">24 GB or more</label>
+ </fieldset>
+ <div class="show"><img id="r-img" src="img/rtx-5060-ti.webp" alt=""></div>
+ <div class="facts" aria-live="polite"><div><h3 id="r-title"></h3><p id="r-text"></p></div><ul id="r-can"></ul></div>
+</section>
+
+<section class="start" id="start">
+ <figure><img src="img/dusty-fan.webp" alt="A graphics card fan covered in dust" loading="lazy"></figure>
+ <div>
+  <h2>First, get a local AI running.</h2>
+  <p>My free guide helps you pick what fits your card. You can also paste one message into any AI and let it walk you through.</p>
+  <a class="link" href="https://github.com/StephenLovino/qwen4-local-setup">Open the setup guide</a>
+  <dl>
+   <div><dt>Already running one?</dt><dd><a href="#do">Choose what to do with it</a>.</dd></div>
+   <div><dt>Worried about heat?</dt><dd>On my PC, long AI sessions ran at 76–83 °C. Gaming reached about 89 °C.</dd></div>
+  </dl>
+ </div>
+</section>
+
+<section class="do" id="do">
+ <h2>What do you want to do?</h2>
+ <div class="pickjob">
+  <div class="tabs" role="tablist" aria-orientation="vertical" aria-label="What do you want to do?">
+   <button role="tab" id="t-video" aria-controls="p-video" aria-selected="true">Make videos</button>
+   <button role="tab" id="t-image" aria-controls="p-image" aria-selected="false" tabindex="-1">Make images</button>
+   <button role="tab" id="t-voice" aria-controls="p-voice" aria-selected="false" tabindex="-1">Clone my voice</button>
+   <button role="tab" id="t-code" aria-controls="p-code" aria-selected="false" tabindex="-1">Write code</button>
+  </div>
+  <div class="scene">
+   <img class="now" data-k="video" src="img/super-8.webp" alt="A Super 8 film camera" loading="lazy">
+   <img data-k="image" src="img/brushes.webp" alt="Used paint brushes" loading="lazy">
+   <img data-k="voice" src="img/rooster.webp" alt="A rooster standing at a studio microphone in the 1930s" loading="lazy">
+   <img data-k="code" src="img/log.webp" alt="The log of a local AI answering a coding agent on my PC" loading="lazy">
+  </div>
+ </div>
+<div class="panel" role="tabpanel" id="p-video" aria-labelledby="t-video">
+  <div><h3>Turn a script into moving shots</h3>
+   <p>Your local AI writes the shot list. Then choose where the video is made.</p>
+   <div class="ways">
+    <div><b>On your own card</b>No daily limit, but slow: a 3-second shot takes about 5 minutes on an RTX 5060 Ti. Tested on Linux with 16 GB. The video model's licence leaves out the EU, UK, South Korea and US. <a href="https://github.com/StephenLovino/local-ai-playbook/blob/main/guides/videos.md">Read the video guide</a></div>
+    <div><b>Faster, with Google Flow</b>Works on any computer. Google gives 50 free credits a day, as of December 2026. <a href="https://github.com/StephenLovino/local-ai-playbook/blob/main/guides/google-flow.md">Read the Flow guide</a></div>
+   </div></div>
+  <div class="prompt"><h4>Paste this into your AI</h4><blockquote>Write a shot list for a 30-second vertical video about [topic]. For each shot give its length, what we see in the first frame, what moves, the camera and the narration. Then write one image prompt and one video prompt per shot. Describe each character with exactly the same words every time.</blockquote><button class="copy">Copy prompt</button></div>
+ </div>
+
+<div class="panel" role="tabpanel" id="p-image" aria-labelledby="t-image" hidden>
+  <div><h3>Draw characters that stay the same</h3>
+   <p>Start with a character sheet, then reuse it in every scene.</p>
+   <div class="ways">
+    <div><b>On your own card</b>Uses the same model as the videos, so characters carry over. Tested on Linux with 16 GB, with the same licence limits. <a href="https://github.com/StephenLovino/local-ai-playbook/blob/main/guides/images.md">Read the image guide</a></div>
+    <div><b>Faster, with Google Flow</b>It makes images too, within the daily limit. <a href="https://github.com/StephenLovino/local-ai-playbook/blob/main/guides/google-flow.md">Read the Flow guide</a></div>
+   </div></div>
+  <div class="prompt"><h4>Paste this into your AI</h4><blockquote>Write image prompts for [my idea] in [this style]. First a character sheet for each character: front, three-quarter and back view on a plain light background. Then one prompt per scene that repeats each character's description word for word. No readable text in the pictures.</blockquote><button class="copy">Copy prompt</button></div>
+ </div>
+
+<div class="panel" role="tabpanel" id="p-voice" aria-labelledby="t-voice" hidden>
+  <div><h3>Narrate without recording every line</h3>
+   <p>Record yourself once for about 20 seconds. Your card reads your scripts in that voice, and a checker finds wrong words and odd endings.</p>
+   <div class="ways">
+    <div><b>On your own card</b>The voice model used about 6.6 GB of graphics memory on my PC, and your recording never leaves it. <a href="https://github.com/StephenLovino/local-ai-playbook/blob/main/guides/your-voice.md">Read the voice guide</a></div>
+    <div><b>Only clone a voice you may use</b>That means your own, or one you have clear permission for.</div>
+   </div></div>
+  <div class="prompt"><h4>Paste this into your AI</h4><blockquote>Help me make narration in my own voice on my PC. Read https://github.com/StephenLovino/local-ai-playbook/blob/main/guides/your-voice.md first. Confirm that the voice is mine or that I have permission, check my graphics card, then guide me one step at a time.</blockquote><button class="copy">Copy prompt</button></div>
+ </div>
+
+<div class="panel" role="tabpanel" id="p-code" aria-labelledby="t-code" hidden>
+  <div><h3>Get a coding agent with no usage limits</h3>
+   <p>Use the same tools you know, Codex or Claude Code, with the model on your own card.</p>
+   <div class="ways">
+    <div><b>Good for everyday work</b>Small features, tests, scripts, and code you want to keep on your PC. Commit first, so you can undo its mistakes. <a href="https://github.com/StephenLovino/local-ai-playbook/blob/main/guides/coding-agent.md">Read the coding guide</a></div>
+    <div><b>Best with 12 GB or more</b>Smaller cards work too, but reading a big project can take minutes.</div>
+   </div></div>
+  <div class="prompt"><h4>Paste this into your AI</h4><blockquote>Help me use my local AI model as a coding agent. Read https://github.com/StephenLovino/local-ai-playbook/blob/main/guides/coding-agent.md first. Ask which model server I run and which agent I want, then guide me one step at a time. Back up any settings file before you change it.</blockquote><button class="copy">Copy prompt</button></div>
+ </div>
+
+</section>
+
+<section class="sums" id="sums">
+ <h2>Would it save you money?</h2>
+ <form class="sentence" id="calc">I could cancel <select id="cur" aria-label="Currency"><option>$</option><option>₱</option><option>€</option><option>£</option></select><input id="sub" type="number" inputmode="decimal" min="0" value="20" aria-label="Subscriptions per month"> a month. My PC would use <input id="watt" type="number" inputmode="numeric" min="0" value="250" aria-label="Watts while working"> watts for <input id="hrs" type="number" inputmode="decimal" min="0" max="24" value="2" aria-label="Hours per day"> hours a day, at <input id="kwh" type="number" inputmode="decimal" min="0" step="0.01" value="0.20" aria-label="Price per kilowatt-hour"> per kWh.</form>
+ <div class="total" aria-live="polite"><strong id="o-year"></strong><p id="o-text"></p></div>
+ <small>Local AI isn't free, because you pay for the electricity. 250 watts is a guess for a whole PC with a mid-range card at work; a plug-in power meter tells you the real number. Buying a card just for this changes the sum a lot, so start with what you have.</small>
+</section>
+
+<section class="waste">
+ <img src="img/circuit-boards.webp" alt="A heap of shredded circuit boards" loading="lazy">
+ <h2><b><span id="tonnes" style="display:inline;font-size:inherit">62</span>M</b><span>tonnes of electronics thrown away in 2022. Only 22.3% was documented as properly recycled.</span></h2>
+</section>
+<section class="planet">
+ <div><h3>Reusing a card helps.</h3><p>A card you already own needs no new manufacturing, and it stays out of that heap for longer.</p></div>
+ <div><h3>Each answer can use more power.</h3><p>Data centres share their hardware between many people. In one study, large models on a home computer used roughly 4 to 6 times more energy per question than the estimate for the cloud. So pick the smallest model that does the job, and let the PC sleep when you're done.</p></div>
+ <p>Sources: <a href="https://unitar.org/index.php/about/news-stories/press/global-e-waste-monitor-2024-electronic-waste-rising-five-times-faster-documented-e-waste-recycling">Global E-waste Monitor 2024</a>, <a href="https://arxiv.org/pdf/2604.18566">cloud and local models compared, 2026</a></p>
+</section>
+
+<section class="balance">
+ <h2>This isn't a boycott.</h2>
+ <p>The big AI companies make the best models, and some work deserves them. You just don't need a top plan for everything.</p>
+ <div class="two">
+  <div><h3>Use your own card for</h3><ul><li>Drafts and everyday questions</li><li>Small coding jobs and tests</li><li>Files you don't want to upload</li><li>Long jobs that hit a usage limit</li></ul></div>
+  <div><h3>Pay for a frontier model for</h3><ul><li>Big changes across a codebase</li><li>Hard research and long plans</li><li>Work where mistakes are expensive</li><li>The months you need it, then cancel</li></ul></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <a class="mark" href="#">Hey<i>Stephen</i></a>
+ <p>I test this stuff so you don't have to.</p>
+ <nav aria-label="Links"><a href="https://github.com/StephenLovino/local-ai-playbook">This project on GitHub</a><a href="https://github.com/StephenLovino/qwen4-local-setup">Local AI setup guide</a><span>Speeds were measured on one PC, so yours may differ. Not affiliated with any company named or shown here.</span></nav>
+ <details><summary>Photo credits</summary><ul>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Zotac_GeForce_RTX_3060_12GB_VRAM_LHR_video_card.jpg">Zotac RTX 3060</a> by Qurren, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Nvidia_GeForce_RTX_5060_Ti_16GB,_PNY_Overclocked_Dual_Fan,_front.jpg">PNY RTX 5060 Ti</a> by FreeMediaKid!, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Gigabyte_GeForce_RTX_3090_Eagle_OC_24G,_24576_MiB_GDDR6X_liegend_Front_20201114.jpg">Gigabyte RTX 3090</a> by PantheraLeo1359531, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg">MSI RTX 3070</a> by TheStriker, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Gigabyte_GTX_1660_Ti_graphics_card_(51993493927).jpg">Gigabyte GTX 1660 Ti</a> by Chi Ho Chan, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Open_Lenovo_ThinkPad_X220_with_Norwegian_(NO)_Chicony_keyboard_FRU_45N2161.jpg">ThinkPad X220</a> by Siarhei V, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Nvidia@16nm@Pascal@GP102@GeForce_GTX_1080_Ti@A_TAIWAN_1653A1_PBFV81.C00_GP102-350-K1-A1_DSCx3_top-metal-layer.jpg">GTX 1080 Ti chip, two photos</a> by Fritzchens Fritz, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Dusty_HD_6670_heatsink.jpg">Dusty graphics card fan</a> by Akbermamps, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Vintage_Bell_&amp;_Howell_Focus-Matic_671_XL_Super_8_Zoom_Movie_Camera,_Made_In_Japan,_Circa_1973_(27938881080).jpg">Super 8 camera</a> by Joe Haupt, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Paint_brushes_(30804).jpg">Paint brushes</a> by Rhododendrites, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:A_live_rooster_in_the_studio,_1930s..jpg">A live rooster in the studio, 1930s</a> by Yle Archives, <a href="https://commons.wikimedia.org/wiki/File:A_live_rooster_in_the_studio,_1930s..jpg">public domain</a></li>
+  <li><a href="https://commons.wikimedia.org/wiki/File:Recycled_Electronics_-_Circuit_Boards_(48659415958).jpg">Scrapped circuit boards</a> by Tony Webster, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+ </ul><p>Photos were cropped, resized or cut out from their background. Edited versions of the CC BY-SA photos are shared under the same licence. The terminal log is my own.</p></details>
+</footer>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="page.js"></script>
+</body>
+</html>

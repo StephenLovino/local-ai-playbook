@@ -1,0 +1,27 @@
+#!/bin/bash
+# Claude Code on your own model. Separate from your normal Claude Code: own settings and history in ~/.claude-local.
+#
+#   LOCAL_AI_MODEL=qwen4 ./claude-local            anything after it goes to Claude Code as usual
+#
+# LOCAL_AI_URL      address of your model server (default http://127.0.0.1:8092). It must offer Anthropic's /v1/messages.
+# LOCAL_AI_MODEL    the model name your server expects
+# LOCAL_AI_CONTEXT  how many tokens of context your server was started with (default 131072)
+URL=${LOCAL_AI_URL:-http://127.0.0.1:8092}
+MODEL=${LOCAL_AI_MODEL:?Set LOCAL_AI_MODEL to the model name your server expects}
+CONTEXT=${LOCAL_AI_CONTEXT:-131072}
+
+# forget any Claude login or session of the terminal this starts from
+for v in $(compgen -e | grep -E '^(ANTHROPIC|CLAUDE)'); do unset "$v"; done
+
+command -v claude >/dev/null || { echo "Claude Code was not found. Install it, then try again."; exit 1; }
+curl -s -m 5 -o /dev/null "$URL" || { echo "No model server answers at $URL. Start it, then try again."; exit 1; }
+
+export CLAUDE_CONFIG_DIR="$HOME/.claude-local"
+export ANTHROPIC_BASE_URL=$URL ANTHROPIC_AUTH_TOKEN=local
+export ANTHROPIC_MODEL=$MODEL CLAUDE_CODE_SUBAGENT_MODEL=$MODEL
+export ANTHROPIC_DEFAULT_OPUS_MODEL=$MODEL ANTHROPIC_DEFAULT_SONNET_MODEL=$MODEL ANTHROPIC_DEFAULT_HAIKU_MODEL=$MODEL
+export CLAUDE_CODE_MAX_CONTEXT_TOKENS=$CONTEXT CLAUDE_CODE_AUTO_COMPACT_WINDOW=$((CONTEXT * 8 / 10))
+export CLAUDE_CODE_ATTRIBUTION_HEADER=0          # it changes with every request, which spoils the server's prompt reuse
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+export API_TIMEOUT_MS=1800000                    # loading a model or reading a long prompt takes a while
+exec claude --model "$MODEL" "$@"

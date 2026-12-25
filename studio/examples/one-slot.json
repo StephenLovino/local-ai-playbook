@@ -1,0 +1,169 @@
+{
+ "mp": 0.7,
+ "style": "Modern theatrical 2D anime film look: confident hand-drawn ink lines with varied weight, crisp two-tone cel shading with soft rim light, rich painted colour, warm fantasy adventure mood. Not chibi, not 3D, not photoreal, no text, no captions, no logos, no watermarks.",
+ "sheets": [
+  {
+   "name": "dev",
+   "aspect": [
+    1,
+    1
+   ],
+   "mp": 1.2,
+   "seed": 1,
+   "prompt": "Character design sheet for a 2D anime film. {{STYLE}} The character: an original character, a 25-year-old man, a software developer. Realistic adult proportions, lean build, friendly tired face, dark brown eyes, messy short black hair, light tan skin. Outfit: a maroon zip hoodie, plain black t-shirt, dark grey trousers, white sneakers. Strapped to the outside of his left forearm like a small shield: one compact black rectangular computer graphics card with a single round cooling fan in its middle and a thin glowing amber edge. Layout on a plain light grey background: a full-body front view, a three-quarter view and a back view in a row, and one large front-view head close-up with a calm, slightly unimpressed face. Same outfit and same forearm device in every view, whole silhouette inside the frame. A static drawing. No text, no labels, no other people."
+  },
+  {
+   "name": "basalt",
+   "aspect": [
+    1,
+    1
+   ],
+   "mp": 1.2,
+   "seed": 1,
+   "prompt": "Creature design sheet for a 2D anime film. {{STYLE}} The creature: BASALT, an original small friendly stone golem, only knee-high to a person. His body is a few dark charcoal-grey basalt stones stacked together: one big round boulder head, a smaller round body, short stubby stone legs, and two short arms ending in chunky three-fingered stone hands. Two large round glowing amber eyes, no mouth, no nose. Soft amber light glows in the thin gaps between the stones. A small tuft of green moss on top of his head. Layout on a plain light grey background: a full-body front view, a three-quarter view and a back view in a row, and one large front-view head close-up with a gentle, clever look. Same design in every view, whole silhouette inside the frame. A static drawing. No text, no labels, no people."
+  },
+  {
+   "name": "dragon",
+   "aspect": [
+    1,
+    1
+   ],
+   "mp": 1.2,
+   "seed": 1,
+   "prompt": "Creature design sheet for a 2D anime film. {{STYLE}} The creature: an original colossal dragon, bigger than a castle, with ash-grey cracked scales and red-hot glowing light in the cracks, a long heavy horned head, narrow glowing red eyes, four thick clawed legs, two huge torn bat-like wings, a long spiked tail. Ancient, menacing, burned-out. Layout on a plain light grey background: one large three-quarter view of the whole creature standing with its wings half open, and one side view of its head with the jaws closed. Exactly one head and one tail on the creature. A static drawing. No text, no labels, no people."
+  }
+ ],
+ "keys": [
+  {
+   "name": "k1",
+   "refs": [
+    "dev"
+   ],
+   "mp": 1.2,
+   "prompt": "{{STYLE}} Film still in a tall vertical frame, one painted image with the characters and the world drawn together. Night in a small cluttered bedroom office: a wooden desk with one wide monitor on the left, a keyboard, a mug, a window behind the desk. the young man from <Picture 1>, the same face, messy black hair and maroon hoodie, is fast asleep, slumped forward over the desk with his cheek resting on his folded arms, eyes closed, seen from the side at desk height. His forearms are bare of any device, there is no graphics card in the picture. Cold blue light from the monitor falls on his hair and shoulder, the monitor is seen edge-on so its screen is not visible. City lights far outside the window, deep navy shadows. Only one person, no text."
+  },
+  {
+   "name": "k2",
+   "refs": [
+    "dev"
+   ],
+   "mp": 1.2,
+   "prompt": "{{STYLE}} Film still in a tall vertical frame, one painted image with the characters and the world drawn together. Wide view of a bright fantasy world in daytime. the young man from <Picture 1>, the same face, messy black hair and maroon hoodie, sits up in tall golden grass in the lower third of the frame, small in the landscape, seen from behind at a three-quarter angle, looking up in astonishment, his arms hidden by the grass. Beyond him rolling green hills, a few floating rock islands with waterfalls, and exactly two large pale moons in a clear turquoise sky with tall white clouds. Warm golden sunlight. Only one person, no text."
+  },
+  {
+   "name": "k3",
+   "refs": [
+    "dev"
+   ],
+   "mp": 1.2,
+   "prompt": "{{STYLE}} Film still in a tall vertical frame, one painted image with the characters and the world drawn together. Medium shot from the waist up in a sunny field of golden grass. the young man from <Picture 1>, the same face, messy black hair and maroon hoodie, holds his left forearm up in front of his chest and looks down at the black two-fan graphics card strapped to his left forearm, one eyebrow raised, deeply unimpressed, mouth closed. The card is large and clear in the middle of the frame. Green hills and soft white clouds out of focus behind him, warm daylight. Only one person, no text."
+  },
+  {
+   "name": "k4",
+   "refs": [
+    "dev",
+    "basalt"
+   ],
+   "mp": 1.2,
+   "prompt": "{{STYLE}} Film still in a tall vertical frame, one painted image with the characters and the world drawn together. Low angle near the ground in a sunny field of golden grass. In the foreground the small dark stone golem from <Picture 2>, the same round boulder head, big round amber eyes, green moss on top, no mouth, only knee-high to the man, has just been assembled from stones and stands facing the camera with his eyes half closed and dim, arms hanging, warm amber sparks and ribbons of amber light swirling around him. Behind him the young man from <Picture 1>, the same face, messy black hair and maroon hoodie, kneels on one knee with his left arm stretched out toward the golem, a stream of amber light pouring from the black two-fan graphics card strapped to his left forearm, his face amazed. One man and one golem only, no text."
+  },
+  {
+   "name": "k5",
+   "refs": [
+    "dev",
+    "basalt"
+   ],
+   "mp": 1.2,
+   "prompt": "{{STYLE}} Film still in a tall vertical frame, one painted image with the characters and the world drawn together. Night camp in a dark blue forest clearing. In the foreground, an old blank parchment map lies flat on a low flat boulder. the small dark stone golem from <Picture 2>, the same round boulder head, big round amber eyes, green moss on top, no mouth, only knee-high to the man, stands behind the boulder on the right and points down at the map with a thin stick. the young man from <Picture 1>, the same face, messy black hair and maroon hoodie, sits cross-legged on the left, leaning in over the map with wide impressed eyes, the black two-fan graphics card strapped to his left forearm. The campfire burns far behind them in the background, well away from the map, giving both a warm orange rim light. Stars between the trees. One man and one golem only, no text or writing on the map.",
+   "seed": 2
+  },
+  {
+   "name": "k6",
+   "refs": [
+    "dev",
+    "basalt"
+   ],
+   "mp": 1.2,
+   "prompt": "{{STYLE}} Film still in a tall vertical frame, one painted image with the characters and the world drawn together. Sunlit forest path, full bodies in frame. the young man from <Picture 1>, the same face, messy black hair and maroon hoodie, stands on the left holding a glowing cyan sword of light upright in his right hand, looking at it with excitement, the black two-fan graphics card strapped to his left forearm glowing cyan. On the right beside him the small dark stone golem from <Picture 2>, the same round boulder head, big round amber eyes, green moss on top, no mouth, only knee-high to the man, is starting to break apart into amber sparks from the feet up, one stone arm raised in protest, eyes wide. Green light through tall trees. One man, one golem and one sword only, no text."
+  },
+  {
+   "name": "k7",
+   "refs": [
+    "basalt"
+   ],
+   "mp": 1.2,
+   "prompt": "{{STYLE}} Film still in a tall vertical frame, one painted image with the characters and the world drawn together. Close-up of the small dark stone golem from <Picture 1>, the same round boulder head, big round amber eyes, green moss on top and no mouth, standing on a sunlit forest path, facing straight into the camera, his two short stone arms crossed over his chest, the upper edges of his eyes flattened into an annoyed glare. A few last amber sparks fade around him. Soft green forest out of focus behind. No people, no text."
+  },
+  {
+   "name": "k8",
+   "refs": [
+    "dragon"
+   ],
+   "mp": 1.2,
+   "prompt": "{{STYLE}} Film still in a tall vertical frame, one painted image with the characters and the world drawn together. Very low angle from a small hillside village of stone cottages at dusk. The colossal dragon from <Picture 1>, the same dark grey scales with red glowing cracks, long horns and torn red wings, drops out of heavy red storm clouds, wings spread wide across the upper half of the tall frame, looking down with its jaws closed. The village roofs are small below it, covered by its huge shadow. Red light, drifting ash. One dragon only with one head, no people, no text."
+  },
+  {
+   "name": "k9",
+   "refs": [
+    "dev"
+   ],
+   "mp": 1.2,
+   "prompt": "{{STYLE}} Film still in a tall vertical frame, one painted image with the characters and the world drawn together. Medium low-angle shot on a bare grassy hilltop under a dark red burning sky, glowing embers drifting in the air. the young man from <Picture 1>, the same face, messy black hair and maroon hoodie, stands with his left arm thrust up toward the sky, the black two-fan graphics card strapped to his left forearm sputtering with weak flickering white light and small sparks, his face shocked and afraid, hair and hoodie blown by hot wind. Red light on one side of his face. Only one person, no text."
+  },
+  {
+   "name": "k10",
+   "refs": [
+    "dev",
+    "basalt"
+   ],
+   "mp": 1.2,
+   "prompt": "{{STYLE}} Film still in a tall vertical frame, one painted image with the characters and the world drawn together. Quiet intimate two-shot, low and close, on a bare grassy hilltop under a dark red burning sky, glowing embers drifting in the air, softly out of focus. the young man from <Picture 1>, the same face, messy black hair and maroon hoodie, kneels on the right, turned to the left, his left forearm lowered in front of him with the black two-fan graphics card strapped to his left forearm, looking down with a worried, sad face. the small dark stone golem from <Picture 2>, the same round boulder head, big round amber eyes, green moss on top, no mouth, only knee-high to the man, stands on the left right in front of him, looking up at him calmly and kindly, one small stone hand resting gently on top of the card. Warm amber glow from the golem lights both faces. One man and one golem only, no text."
+  },
+  {
+   "name": "k11",
+   "refs": [
+    "dev",
+    "basalt"
+   ],
+   "mp": 1.2,
+   "prompt": "{{STYLE}} Film still in a tall vertical frame, one painted image with the characters and the world drawn together. Quiet intimate two-shot, low and close, on a bare grassy hilltop under a dark red burning sky, glowing embers drifting in the air, softly out of focus. the young man from <Picture 1>, the same face, messy black hair and maroon hoodie, kneels on the right with his eyes closed and head bowed, the black two-fan graphics card strapped to his left forearm in front of him. On the left the small dark stone golem from <Picture 2>, the same round boulder head, big round amber eyes, green moss on top, no mouth, only knee-high to the man, still looks up at him with gentle eyes while the edges of his body, his legs and one arm dissolve into many drifting amber sparks that rise into the air. Tender and sad. One man and one golem only, no text."
+  },
+  {
+   "name": "k12",
+   "refs": [
+    "dragon"
+   ],
+   "mp": 1.2,
+   "prompt": "{{STYLE}} Film still in a tall vertical frame, one painted image with the characters and the world drawn together. Epic wide view at dusk. The colossal dragon from <Picture 1>, the same dark grey scales with red glowing cracks and torn red wings, hovers in the upper third of the tall frame against dark red storm clouds, rearing back in alarm. Far below, from the top of a small dark hill at the bottom centre, a thick, blinding, pure cold white beam of light with a pale blue-white glow shoots straight up at the dragon's chest. The white light turns the nearby clouds silver-white and lights the hill and distant tiny village roofs like daylight. The beam is white, not red. One dragon only with one head, no people visible, no text.",
+   "seed": 2
+  },
+  {
+   "name": "k13",
+   "refs": [
+    "dev"
+   ],
+   "mp": 1.2,
+   "prompt": "{{STYLE}} Film still in a tall vertical frame, one painted image with the characters and the world drawn together. Very wide, still view of a bare grassy hilltop at pale dawn after a battle, soft grey-blue almost colourless light, thin mist in the valley, empty clear sky. the young man from <Picture 1>, the same face, messy black hair and maroon hoodie, sits alone, small in the lower half of the frame, seen from behind at a three-quarter angle, shoulders low, the black two-fan graphics card strapped to his left forearm dark and unlit. On the grass beside him lies a small pile of a few plain dark round stones. Lots of empty sky above. Only one person, no golem, no text."
+  },
+  {
+   "name": "k14",
+   "refs": [
+    "dev",
+    "k1"
+   ],
+   "mp": 1.2,
+   "prompt": "{{STYLE}} Film still in a tall vertical frame, one painted image with the characters and the world drawn together. Early morning in the same room as in <Picture 2>, the same desk, monitor and window, side view, but closer, framed from the waist up. Soft pale blue morning sky in the window. the young man from <Picture 1>, the same face, messy black hair and maroon hoodie, has just jerked awake: he sits bolt upright and leans back from the desk, both palms pressed on the desk, eyes wide open and startled, eyebrows high, mouth slightly open, hair sticking up on one side. He stares at the monitor on the left, which is seen edge-on and is switched on, throwing a strong warm amber light across his face and chest. His forearms are bare of any device, there is no graphics card. Only one person, no text.",
+   "seed": 2
+  },
+  {
+   "name": "k15",
+   "refs": [
+    "dev",
+    "basalt"
+   ],
+   "mp": 1.2,
+   "prompt": "{{STYLE}} Film still in a tall vertical frame, one painted image with the characters and the world drawn together. Early morning in a small cluttered bedroom office, soft pale blue morning sky in a window at the side. View from directly behind the young man from <Picture 1>, the same face, messy black hair and maroon hoodie, who sits at a wooden desk in the lower part of the frame, only his back, shoulders and the back of his head visible, his right hand on a computer mouse. Straight in front of him on the desk stands exactly one wide computer monitor, facing the camera, its screen completely plain, blank and softly glowing amber. the small dark stone golem from <Picture 2>, the same round boulder head, big round amber eyes, green moss on top, no mouth, peeks over the top edge of the monitor from behind it: only his two small stone hands holding the edge, his mossy forehead and his two big amber eyes are visible. Warm amber light fills the room. Exactly one monitor. No graphics card, no text, no icons, nothing on the screen.",
+   "seed": 2
+  }
+ ]
+}
