@@ -73,6 +73,22 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", asyn
   setTimeout(() => b.textContent = "Copy prompt", 2200);
 }));
 
+// Every "get started" link opens the window. Without JavaScript they go to the setup section.
+const setup = $("setup"), openSetup = () => { if (!setup.open) { setup.showModal(); setup.scrollTop = 0; } };
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href="#start"],a[data-setup]');
+  if (a && !(e.metaKey || e.ctrlKey || e.shiftKey)) { e.preventDefault(); openSetup(); }
+});
+setup.addEventListener("click", e => { if (e.target === setup || e.target.closest(".x")) setup.close(); });
+setup.addEventListener("close", () => { setup.querySelector(".said").textContent = ""; if (location.hash === "#setup") history.replaceState(null, "", location.pathname + location.search); });
+$("setup-copy").addEventListener("click", async () => {
+  const q = $("setup-q"), say = t => setup.querySelector(".said").textContent = t;
+  try { await navigator.clipboard.writeText(q.textContent); say("Copied. Now paste it into your AI."); }
+  catch { getSelection().selectAllChildren(q); say("Selected. Copy it, then paste it into your AI."); }
+});
+const setupLink = () => { if (location.hash === "#setup") openSetup(); };      // so a shared link can open it
+addEventListener("hashchange", setupLink); setupLink();
+
 // Nothing is loaded from YouTube until someone presses play.
 document.querySelectorAll(".shorts [data-v]").forEach(a => a.addEventListener("click", e => {
   if (e.metaKey || e.ctrlKey || e.shiftKey || a.querySelector("iframe")) return;

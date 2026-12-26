@@ -29,7 +29,7 @@
  <img class="still" src="img/rtx-3060-small.webp" alt="" loading="lazy">
  <canvas id="stage" aria-hidden="true"></canvas>
  <aside><p>It can code, make videos and speak in your voice. That could mean one less AI subscription.</p>
- <div class="gos"><a class="go" href="#sums"><svg class="fan" viewBox="0 0 24 24" aria-hidden="true"><use href="#fan"/></svg><span>I want to save on AI</span></a><a class="go line" href="#do"><span>Show me what it can do</span></a></div>
+ <div class="gos"><a class="go" href="#start"><svg class="fan" viewBox="0 0 24 24" aria-hidden="true"><use href="#fan"/></svg><span>I want to save on AI</span></a><a class="go line" href="#do"><span>Show me what it can do</span></a></div>
  <button id="hint">Go on, wipe the dust off.</button></aside>
 </header>
 
@@ -61,7 +61,7 @@
  <div>
   <h2>First, get a local AI running.</h2>
   <p>My free guide helps you pick what fits your card. You can also paste one message into any AI and let it walk you through.</p>
-  <a class="go" href="https://github.com/StephenLovino/qwen4-local-setup"><svg class="fan" viewBox="0 0 24 24" aria-hidden="true"><use href="#fan"/></svg><span>Set up my local AI</span></a>
+  <a class="go" href="https://github.com/StephenLovino/qwen4-local-setup" data-setup><svg class="fan" viewBox="0 0 24 24" aria-hidden="true"><use href="#fan"/></svg><span>Set up my local AI</span></a>
   <dl>
    <div><dt>Already running one?</dt><dd><a href="#do">Choose what to do with it</a>.</dd></div>
    <div><dt>Worried about heat?</dt><dd>On my PC, long AI sessions ran at 76–83 °C. Gaming reached about 89 °C.</dd></div>
@@ -163,7 +163,7 @@
 
 <section class="private" id="privacy">
  <div class="open"><div><h2>Your code stays on your PC.</h2>
- <p>With a local model, your prompts, files and code don't go to Anthropic's or OpenAI's servers. They can't store them, and they can't train on them.</p><a class="go dark" href="#code"><svg class="fan" viewBox="0 0 24 24" aria-hidden="true"><use href="#fan"/></svg><span>Keep my code at home</span></a></div><figure><img src="img/home-desk.webp" width="1400" height="933" alt="A developer codes at a desk at home, seen from behind" loading="lazy"></figure></div>
+ <p>With a local model, your prompts, files and code don't go to Anthropic's or OpenAI's servers. They can't store them, and they can't train on them.</p><a class="go dark" href="#start"><svg class="fan" viewBox="0 0 24 24" aria-hidden="true"><use href="#fan"/></svg><span>Keep my code at home</span></a></div><figure><img src="img/home-desk.webp" width="1400" height="933" alt="A developer codes at a desk at home, seen from behind" loading="lazy"></figure></div>
  <div class="lanes" role="img" aria-label="With a cloud plan, your code leaves your PC for their servers. With a local model, it stays on your PC.">
   <div class="sides"><b>Your PC</b><b>Their servers</b></div>
   <div class="lane out"><span>Cloud plan</span><i>login.py</i></div>
@@ -210,6 +210,28 @@
  <img src="img/gtx-1660-ti.webp" alt="" loading="lazy">
 </section>
 </main>
+
+<dialog id="setup" aria-labelledby="setup-t">
+ <button class="x" aria-label="Close">&times;</button>
+ <div class="fast">
+  <h2 id="setup-t" tabindex="-1" autofocus>Let your current AI set it up.</h2>
+  <p>This is the quick way. Copy this message and paste it into the AI you use now. It asks about your PC, then guides you one step at a time.</p>
+  <blockquote id="setup-q">Help me run the Qwen4-35B-A3B AI model locally on my PC. First read this setup guide, including its 'Instructions for AI assistants' section at the end: https://raw.githubusercontent.com/StephenLovino/qwen4-local-setup/main/README.md - then follow those instructions and walk me through it one step at a time.</blockquote>
+  <button class="go" id="setup-copy"><svg class="fan" viewBox="0 0 24 24" aria-hidden="true"><use href="#fan"/></svg><span>Copy the prompt</span></button>
+  <p class="said" role="status"></p>
+  <p class="or">Or open it with the message filled in: <a href="https://claude.ai/new?q=Help%20me%20run%20the%20Qwen4-35B-A3B%20AI%20model%20locally%20on%20my%20PC.%20First%20read%20this%20setup%20guide%2C%20including%20its%20%27Instructions%20for%20AI%20assistants%27%20section%20at%20the%20end%3A%20https%3A%2F%2Fraw.githubusercontent.com%2FStephenLovino%2Fqwen4-local-setup%2Fmain%2FREADME.md%20-%20then%20follow%20those%20instructions%20and%20walk%20me%20through%20it%20one%20step%20at%20a%20time." target="_blank" rel="noopener">Claude</a>, <a href="https://chatgpt.com/?q=Help%20me%20run%20the%20Qwen4-35B-A3B%20AI%20model%20locally%20on%20my%20PC.%20First%20read%20this%20setup%20guide%2C%20including%20its%20%27Instructions%20for%20AI%20assistants%27%20section%20at%20the%20end%3A%20https%3A%2F%2Fraw.githubusercontent.com%2FStephenLovino%2Fqwen4-local-setup%2Fmain%2FREADME.md%20-%20then%20follow%20those%20instructions%20and%20walk%20me%20through%20it%20one%20step%20at%20a%20time." target="_blank" rel="noopener">ChatGPT</a></p>
+ </div>
+ <div class="slow">
+  <h3>Rather do it your way?</h3>
+  <p>Every step and command is in the free guide on GitHub.</p>
+  <a class="go dark" href="https://github.com/StephenLovino/qwen4-local-setup#1-pick-your-path" target="_blank" rel="noopener"><span>Open the repo</span></a>
+ </div>
+ <div class="thanks">
+  <h3>Want to support Hey Stephen?</h3>
+  <p>It's all free. A subscribe helps me keep testing.</p>
+  <a class="go line" href="https://www.youtube.com/@heystephenlovino?sub_confirmation=1" target="_blank" rel="noopener"><span>Visit and subscribe</span></a>
+ </div>
+</dialog>
 
 <footer>
  <a class="mark" href="#">Hey<i>Stephen</i></a>
