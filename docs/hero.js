@@ -1,5 +1,6 @@
 // The opening: a real photo of an RTX 3060 as a 3D object under a layer of dust that visitors wipe off.
 import * as THREE from "./vendor/three.module.min.js";
+import { sound } from "./sound.js";
 
 const hero = document.querySelector(".hero"), canvas = document.getElementById("stage"), hint = document.getElementById("hint");
 const W = 6, H = W * 1076 / 2400, FAN = [1855 / 2400, 1 - 376 / 1076], RING = 288 / 2400;       // the fan, measured in the photo
@@ -80,6 +81,7 @@ export async function start() {
       const a = far ? s / far : 0, cx = lerp(from[0], x, a), cy = lerp(from[1], y, a), g = pen.createRadialGradient(cx, cy, 0, cx, cy, R);
       g.addColorStop(0, "rgba(0,0,0,.6)"); g.addColorStop(.6, "rgba(0,0,0,.32)"); g.addColorStop(1, "rgba(0,0,0,0)"); pen.fillStyle = g; pen.fillRect(cx - R, cy - R, R * 2, R * 2);
     }
+    if (far > 1 && touched) sound.wipe(far, uv.x);
     if (far > 1) puff(uv, (x - from[0]) / 384, (from[1] - y) / 384, Math.min(14, 2 + far * .5), 26);
     last = [x, y]; dust.needsUpdate = true;
     if (!done && performance.now() - wipedAt > 180) {
@@ -89,6 +91,7 @@ export async function start() {
   }
   function finish() {
     if (done) return; done = true; hint.textContent = "Good as new. Now scroll.";
+    sound.burst();
     for (let k = 0; k < 24; k++) puff({ x: Math.random(), y: Math.random() }, rnd(.5), rnd(.3), small.matches ? 12 : 26, 7);
     gsap.to(u.gone, { value: 1, duration: 1.5, ease: "power2.out" }); gsap.to(u.speed, { value: 17, duration: 3.2, ease: "power2.in" });
     gsap.fromTo(card.rotation, { z: 0 }, { z: .025, duration: .12, yoyo: true, repeat: 3, ease: "sine.inOut" });
@@ -118,11 +121,11 @@ export async function start() {
   const hand = { t: 0 }, demo = gsap.to(hand, { t: 1, duration: 1.5, delay: 1.7, ease: "sine.inOut", onUpdate() { if (!touched) wipe({ x: .06 + hand.t * .5, y: .63 + Math.sin(hand.t * 9) * .07 }); }, onComplete() { last = null; } });
   gsap.to(away, { p: 1, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: .6 } });
 
-  let on = true, t0 = performance.now(), time = 0; new IntersectionObserver(([e]) => { on = e.isIntersecting; t0 = performance.now(); if (on) requestAnimationFrame(frame); }).observe(hero);
+  let on = true, t0 = performance.now(), time = 0; new IntersectionObserver(([e]) => { on = e.isIntersecting; if (!on) sound.fan(0, 0); t0 = performance.now(); if (on) requestAnimationFrame(frame); }).observe(hero);
   let queued = false;
   function frame(now) {
     queued = false; if (!on) return; const dt = Math.min(.05, (now - t0) / 1000); t0 = now; time += dt;
-    u.turn.value -= u.speed.value * dt;
+    u.turn.value -= u.speed.value * dt; sound.fan(u.speed.value, Math.max(0, 1 - away.p * 1.15));
     card.rotation.y += (enter.y + aim.x * .22 - .16 - away.p * 1.1 + Math.sin(time * .5) * .025 - card.rotation.y) * Math.min(1, dt * 6);
     card.rotation.x += (enter.x - aim.y * .16 + .05 + away.p * .5 + Math.cos(time * .6) * .02 - card.rotation.x) * Math.min(1, dt * 6);
     card.position.set(enter.slide, away.p * 1.1 + Math.sin(time * .8) * .035, away.p * 1.5); pose.rotation.z = .065 + away.p * .16;
@@ -136,5 +139,6 @@ export async function start() {
     renderer.render(scene, camera); if (!queued) { queued = true; requestAnimationFrame(frame); }
   }
   requestAnimationFrame(frame); hero.classList.add("live");
+  sound.attach(hint);
   hint.addEventListener("click", finish);                            // also works without a pointer that can wipe
 }

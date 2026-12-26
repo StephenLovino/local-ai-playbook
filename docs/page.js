@@ -130,13 +130,13 @@ if (!calm) {
   // Each price swells as you reach it.
   gsap.utils.toArray(".story li:not(.own) b").forEach(b => gsap.from(b, { scale: .45, ease: "none", scrollTrigger: { trigger: b.parentNode, start: "top 95%", end: "top 50%", scrub: .6 } }));
   gsap.utils.toArray(".open img, .story li img, .two figure img").forEach(i => gsap.fromTo(i, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: i.parentNode, scrub: true } }));
-  gsap.from(".notes img", { rotation: 30, xPercent: 60, stagger: .15, ease: "none", scrollTrigger: { trigger: ".notes", start: "top bottom", end: "top 60%", scrub: .8 } });
+  gsap.from(".notes img", { rotation: 14, xPercent: 70, stagger: .15, ease: "none", scrollTrigger: { trigger: ".notes", start: "top bottom", end: "bottom bottom", scrub: .5 } });
   // The cloud copy crosses the line as you scroll; the local one never moves.
   gsap.from(".lane.out i", { x: () => -innerWidth * .5, ease: "none", scrollTrigger: { trigger: ".lanes", start: "top 85%", end: "top 35%", scrub: .6, invalidateOnRefresh: true } });
   if (innerWidth > 820) gsap.from(".shorts li", { y: i => 70 + i * 70, ease: "none", scrollTrigger: { trigger: ".shorts ul", start: "top bottom", end: "top 25%", scrub: .8 } });
   gsap.fromTo(".waste img", { yPercent: -10 }, { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".waste", scrub: true } });
   const n = { v: 0 }; gsap.to(n, { v: 62, ease: "none", onUpdate: () => { $("tonnes").textContent = Math.round(n.v); }, scrollTrigger: { trigger: ".waste", start: "top 70%", end: "top 5%", scrub: .5 } });
-  gsap.from(".follow img", { xPercent: 45, rotation: 14, ease: "none", scrollTrigger: { trigger: ".follow", start: "top bottom", end: "top 25%", scrub: .8 } });
+  gsap.from(".follow img", { xPercent: 45, rotation: 14, ease: "none", scrollTrigger: { trigger: ".follow", start: "top bottom", end: "bottom bottom", scrub: .5 } });
   gsap.from("footer .mark i", { xPercent: 30, ease: "none", scrollTrigger: { trigger: "footer", start: "top bottom", end: "bottom bottom", scrub: .8 } });
 
   import("./hero.js").then(h => h.start()).catch(e => { console.warn("The 3D card could not start, so its photo is shown.", e); $("stage").remove(); document.querySelector(".still").style.display = "block"; });
