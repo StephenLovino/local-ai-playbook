@@ -90,6 +90,8 @@ function sums() {
   const money = (n, d) => cur + Math.abs(n).toLocaleString("en", { minimumFractionDigits: d, maximumFractionDigits: d });
   const el = v("watt") / 1000 * Math.min(24, v("hrs")) * 30.4 * v("kwh"), keep = v("sub") - el, put = () => { $("o-year").textContent = money(shown.year, 0); };
   $("o-text").textContent = `${keep >= 0 ? "saved a year" : "more a year than the subscription"}. Electricity would cost about ${money(el, 2)} a month.`;
+  // The button promises only what the sum above it shows.
+  const save = Math.round(keep * 12) > 0, k = $("keep"); k.href = save ? "#start" : "#do"; k.lastElementChild.textContent = save ? `Keep my ${money(keep * 12, 0)}` : "See what else it can do";
   if (calm) { shown.year = keep * 12; put(); } else gsap.to(shown, { year: keep * 12, duration: .9, ease: "power3.out", overwrite: true, onUpdate: put });
 }
 $("calc").addEventListener("input", sums); $("calc").addEventListener("submit", e => e.preventDefault()); sums();
@@ -109,9 +111,16 @@ if (!calm) {
   gsap.fromTo(".start img", { yPercent: -9 }, { yPercent: 9, ease: "none", scrollTrigger: { trigger: ".start", scrub: true } });
   gsap.fromTo(".nologo .bar", { strokeDasharray: "1 1", strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .55, ease: "power4.in", scrollTrigger: { trigger: ".nologo", start: "top 55%", toggleActions: "play none none reverse" } });
   gsap.utils.toArray(".cards picture").forEach(c => gsap.from(c, { rotationX: -32, y: 30, transformOrigin: "50% 0%", ease: "none", scrollTrigger: { trigger: c, start: "top bottom", end: "top 45%", scrub: .6 } }));
+  // Each price swells as you reach it.
+  gsap.utils.toArray(".story li:not(.own) b").forEach(b => gsap.from(b, { scale: .45, ease: "none", scrollTrigger: { trigger: b.parentNode, start: "top 95%", end: "top 50%", scrub: .6 } }));
+  gsap.utils.toArray(".open img, .story li img, .two figure img").forEach(i => gsap.fromTo(i, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: i.parentNode, scrub: true } }));
+  gsap.from(".notes img", { rotation: 30, xPercent: 60, stagger: .15, ease: "none", scrollTrigger: { trigger: ".notes", start: "top bottom", end: "top 60%", scrub: .8 } });
+  // The cloud copy crosses the line as you scroll; the local one never moves.
+  gsap.from(".lane.out i", { x: () => -innerWidth * .5, ease: "none", scrollTrigger: { trigger: ".lanes", start: "top 85%", end: "top 35%", scrub: .6, invalidateOnRefresh: true } });
   if (innerWidth > 820) gsap.from(".shorts li", { y: i => 70 + i * 70, ease: "none", scrollTrigger: { trigger: ".shorts ul", start: "top bottom", end: "top 25%", scrub: .8 } });
   gsap.fromTo(".waste img", { yPercent: -10 }, { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".waste", scrub: true } });
   const n = { v: 0 }; gsap.to(n, { v: 62, ease: "none", onUpdate: () => { $("tonnes").textContent = Math.round(n.v); }, scrollTrigger: { trigger: ".waste", start: "top 70%", end: "top 5%", scrub: .5 } });
+  gsap.from(".follow img", { xPercent: 45, rotation: 14, ease: "none", scrollTrigger: { trigger: ".follow", start: "top bottom", end: "top 25%", scrub: .8 } });
   gsap.from("footer .mark i", { xPercent: 30, ease: "none", scrollTrigger: { trigger: "footer", start: "top bottom", end: "bottom bottom", scrub: .8 } });
 
   import("./hero.js").then(h => h.start()).catch(e => { console.warn("The 3D card could not start, so its photo is shown.", e); $("stage").remove(); document.querySelector(".still").style.display = "block"; });

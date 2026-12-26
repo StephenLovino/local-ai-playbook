@@ -108,7 +108,7 @@ export async function start() {
     camera.aspect = box.width / box.height; camera.updateProjectionMatrix(); px.value = renderer.getPixelRatio() * box.height / 620;
     const vh = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(16)), vw = vh * camera.aspect;
     base = small.matches ? vw * 1.12 / W : Math.min(vw * .66 / W, vh * .56 / H); pose.scale.setScalar(base);
-    pose.position.set(small.matches ? vw * .1 : vw * .5 - W * base * .445, small.matches ? -vh * .115 : -vh * .215, 0);
+    pose.position.set(small.matches ? vw * .1 : vw * .5 - W * base * .445, small.matches ? -vh * .035 : -vh * .215, 0);
   }
   new ResizeObserver(size).observe(canvas); size();
 
