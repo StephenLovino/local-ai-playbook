@@ -1,3 +1,4 @@
+import "./worth.js";
 const $ = id => document.getElementById(id), root = document.documentElement;
 const calm = root.classList.contains("flat"), gsap = window.gsap; gsap.registerPlugin(window.ScrollTrigger);
 
@@ -73,6 +74,15 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", asyn
   setTimeout(() => b.textContent = "Copy prompt", 2200);
 }));
 
+// The smart plug: switch the home PC on and off. Messages only travel while the picture is on screen.
+const rig = $("my-setup"), plug = $("plug");
+const power = on => {
+  rig.classList.toggle("on", on); plug.setAttribute("aria-checked", on);
+  $("plug-say").textContent = on ? "The PC is on. Your laptop sends the question, and the PC does the work." : "The PC is off, so nothing answers. Turn the plug on to wake it.";
+};
+plug.addEventListener("click", () => power(!rig.classList.contains("on")));
+if (!calm) new IntersectionObserver(([e]) => rig.classList.toggle("live", e.isIntersecting)).observe(rig.querySelector(".map"));
+
 // Every "get started" link opens the window. Without JavaScript they go to the setup section.
 const setup = $("setup"), openSetup = () => { if (!setup.open) { setup.showModal(); setup.scrollTop = 0; } };
 document.addEventListener("click", e => {
@@ -113,8 +123,8 @@ function sums() {
 $("calc").addEventListener("input", sums); $("calc").addEventListener("submit", e => e.preventDefault()); sums();
 
 if (!calm) {
-  gsap.from(".hero h1 b", { yPercent: 115, rotation: 3, transformOrigin: "0 100%", duration: 1.3, stagger: .1, ease: "expo.out" });
-  gsap.from(".hero aside", { autoAlpha: 0, duration: 1.2, delay: .7 });
+  // The headline waits until the card has left the shelf.
+  const intro = gsap.timeline({ paused: true }).from(".hero h1 b", { yPercent: 115, rotation: 3, transformOrigin: "0 100%", duration: 1.3, stagger: .1, ease: "expo.out" }).from(".hero aside", { autoAlpha: 0, duration: 1.2 }, .5);
 
   const [a, b, c] = document.querySelectorAll(".chip p");
   gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".chip", start: "top top", end: "+=260%", pin: true, scrub: .8 } })
@@ -126,7 +136,7 @@ if (!calm) {
   gsap.from(".show", { xPercent: 45, rotation: 7, ease: "none", scrollTrigger: { trigger: ".pick", start: "top bottom", end: "top 5%", scrub: .8 } });
   gsap.fromTo(".start img", { yPercent: -9 }, { yPercent: 9, ease: "none", scrollTrigger: { trigger: ".start", scrub: true } });
   gsap.fromTo(".nologo .bar", { strokeDasharray: "1 1", strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .55, ease: "power4.in", scrollTrigger: { trigger: ".nologo", start: "top 55%", toggleActions: "play none none reverse" } });
-  gsap.utils.toArray(".cards picture").forEach(c => gsap.from(c, { rotationX: -32, y: 30, transformOrigin: "50% 0%", ease: "none", scrollTrigger: { trigger: c, start: "top bottom", end: "top 45%", scrub: .6 } }));
+  gsap.utils.toArray(".dash>*").forEach(c => gsap.from(c, { rotationX: -32, y: 30, transformOrigin: "50% 0%", ease: "none", scrollTrigger: { trigger: c, start: "top bottom", end: "top 45%", scrub: .6 } }));
   // Each price swells as you reach it.
   gsap.utils.toArray(".story li:not(.own) b").forEach(b => gsap.from(b, { scale: .45, ease: "none", scrollTrigger: { trigger: b.parentNode, start: "top 95%", end: "top 50%", scrub: .6 } }));
   gsap.utils.toArray(".open img, .story li img, .two figure img").forEach(i => gsap.fromTo(i, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: i.parentNode, scrub: true } }));
@@ -134,11 +144,20 @@ if (!calm) {
   // The cloud copy crosses the line as you scroll; the local one never moves.
   gsap.from(".lane.out i", { x: () => -innerWidth * .5, ease: "none", scrollTrigger: { trigger: ".lanes", start: "top 85%", end: "top 35%", scrub: .6, invalidateOnRefresh: true } });
   if (innerWidth > 820) gsap.from(".shorts li", { y: i => 70 + i * 70, ease: "none", scrollTrigger: { trigger: ".shorts ul", start: "top bottom", end: "top 25%", scrub: .8 } });
+  if (innerWidth > 820) gsap.from(".strip li", { y: i => i % 2 ? 130 : -70, ease: "none", scrollTrigger: { trigger: ".strip", start: "top bottom", end: "top 35%", scrub: .8 } });
+  gsap.from(".bar", { scaleX: 0, transformOrigin: "0 50%", ease: "none", scrollTrigger: { trigger: ".bar", start: "top bottom", end: "top 60%", scrub: .6 } });
   gsap.fromTo(".waste img", { yPercent: -10 }, { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".waste", scrub: true } });
   const n = { v: 0 }; gsap.to(n, { v: 62, ease: "none", onUpdate: () => { $("tonnes").textContent = Math.round(n.v); }, scrollTrigger: { trigger: ".waste", start: "top 70%", end: "top 5%", scrub: .5 } });
   gsap.from(".follow img", { xPercent: 45, rotation: 14, ease: "none", scrollTrigger: { trigger: ".follow", start: "top bottom", end: "bottom bottom", scrub: .5 } });
   gsap.from("footer .mark i", { xPercent: 30, ease: "none", scrollTrigger: { trigger: "footer", start: "top bottom", end: "bottom bottom", scrub: .8 } });
 
-  import("./hero.js").then(h => h.start()).catch(e => { console.warn("The 3D card could not start, so its photo is shown.", e); $("stage").remove(); document.querySelector(".still").style.display = "block"; });
+  import("./hero.js").then(h => h.start(intro)).catch(e => { intro.play(); document.querySelector(".shelf").remove(); console.warn("The 3D card could not start, so its photo is shown.", e); $("stage").remove(); document.querySelector(".still").style.display = "block"; });
   document.fonts.ready.then(() => ScrollTrigger.refresh()); addEventListener("load", () => { ScrollTrigger.refresh(); if (location.hash.length > 1) (document.getElementById(location.hash.slice(1)) || ($("t" + location.hash.replace("#", "-")) && $("do")))?.scrollIntoView(); });
 }
+
+// The recipe opens after a follow. A static page can't check that, so it takes your word for it.
+const free = $("freebies"), unlocked = () => { try { return localStorage.getItem("recipe") === "yes"; } catch { return false; } };
+const unlock = jump => { free.classList.remove("locked"); try { localStorage.setItem("recipe", "yes"); } catch {} if (jump) free.querySelector(".prompt").focus({ preventScroll: true }); };
+if (!unlocked()) free.classList.add("locked");
+$("follow-get").addEventListener("click", () => setTimeout(unlock, 300, true)); $("already").addEventListener("click", () => unlock(true));
+setup.querySelector(".own-risk a").addEventListener("click", () => setup.close());

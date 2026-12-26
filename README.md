@@ -20,7 +20,10 @@ are still better at the hardest work. You just don't need one for everything.
 | **Make videos** | [Videos](guides/videos.md) | [Google Flow](guides/google-flow.md), free daily limit |
 | **Make images** | [Images](guides/images.md) | [Google Flow](guides/google-flow.md), free daily limit |
 | **Clone my voice** | [Your voice](guides/your-voice.md) | - |
+| **Make a talking video of myself** | [Talking head](guides/talking-head.md) | [Google Flow](guides/google-flow.md) for the clip |
 | **Write code** | [Coding agent](guides/coding-agent.md) | - |
+
+**Want to use your PC from anywhere?** See [how I set mine up](guides/our-setup.md): the graphics card stays home, and a laptop or phone reaches it through Tailscale.
 
 Every guide has a prompt you can paste into your AI, so it can walk you through the setup.
 
@@ -31,11 +34,17 @@ Every guide has a prompt you can paste into your AI, so it can walk you through 
 - `tools/claude-local`: starts Claude Code on your own model
 - `docs/`: the website
 
+## At your own risk
+
+This is free and comes with no guarantee. By following it, you accept that I'm not liable for broken parts, lost files, injury or any other damage. Done with care, it's normal PC work: shut the PC down, unplug it, follow your parts' manuals, back up your files, and never overload a smart plug or extension cord.
+
+**Need a hand?** [Work with me](https://www.stephenlovino.com).
+
 ## Licence
 
 The code and guides are [MIT](LICENSE). The website also contains work by others, under their own terms:
 
-- **Photos** in `docs/img/`: CC BY, CC BY-SA, CC0 or public domain, from Wikimedia Commons. The photographers are listed under "Photo credits" at the bottom of the website.
+- **Photos** in `docs/img/`: CC BY, CC BY-SA, CC0 or public domain, from Wikimedia Commons, and the Pexels licence. The photographers are listed under "Photo credits" at the bottom of the website.
 - **Fonts:** Inter and Playfair Display, [SIL Open Font License](docs/fonts/OFL.txt)
 - **Animation:** [GSAP](https://gsap.com/standard-license), under its free standard licence, and [three.js](docs/vendor/three-LICENSE.txt), MIT
  The AI models have their own licences; each guide links to them.

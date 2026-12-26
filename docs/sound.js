@@ -44,6 +44,15 @@ const first = e => { if (e.target.closest?.("#sound")) return; if (muted || hear
 for (const t of ["pointerup", "keydown"]) addEventListener(t, first);
 document.addEventListener("visibilitychange", () => { if (ctx) { level(); draw(); } });
 
+function tap(freq, loud, len) {
+  if (!heard()) return; const t = ctx.currentTime, g = make("Gain", { gain: 0 }), f = make("BiquadFilter", { type: "bandpass", frequency: freq, Q: 1.6 });
+  white.connect(f).connect(g).connect(out); g.gain.setValueAtTime(loud, t); g.gain.exponentialRampToValueAtTime(.001, t + len * 4); setTimeout(() => { white.disconnect(f); g.disconnect(); }, 600);
+}
+function thump(from, to, loud, len) {
+  if (!heard()) return; const t = ctx.currentTime, o = make("Oscillator", { type: "sine", frequency: from }), g = make("Gain", { gain: 0 });
+  o.connect(g).connect(out); o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(loud, t); g.gain.exponentialRampToValueAtTime(.001, t + len * 1.6); o.start(t); o.stop(t + len * 2);
+}
+
 export const sound = {
   attach(after) { after.after(button); draw(); const d = document.querySelector("dialog"); if (d) new MutationObserver(() => ctx && level()).observe(d, { attributes: true, attributeFilter: ["open"] }); },
   // speed: how far the hand moved, x: where, 0 to 1
@@ -58,6 +67,9 @@ export const sound = {
     white.connect(f).connect(g).connect(out); g.gain.setTargetAtTime(.5, t, .05); g.gain.setTargetAtTime(0, t + .25, .38);
     f.frequency.setTargetAtTime(3400, t, .16); f.frequency.setTargetAtTime(700, t + .35, .5); setTimeout(() => { white.disconnect(f); g.disconnect(); }, 3000);
   },
+  // Metal on metal, then the weight of the card landing.
+  clunk() { tap(900, .5, .05); setTimeout(() => tap(2600, .25, .03), 70); thump(120, 45, .7, .22); },
+  click(on) { tap(on ? 2400 : 1700, .35, .018); setTimeout(() => tap(on ? 3300 : 1200, .2, .014), 45); },
   // speed: 0 to 17 as drawn, near: 1 at the top of the page and 0 once scrolled past
   fan(speed, near) {
     if (!ctx) return; const t = ctx.currentTime, s = clamp(speed / 17, 0, 1);
