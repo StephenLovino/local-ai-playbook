@@ -33,8 +33,9 @@ const heard = () => !!ctx && ctx.state === "running" && !muted && !document.hidd
 const level = () => out && out.gain.setTargetAtTime(muted || document.hidden || document.querySelector("dialog[open]") ? 0 : .8, ctx.currentTime, .12);
 async function wake() { if (!ctx) build(); if (ctx.state !== "running") await ctx.resume(); level(); draw(); }
 
-const button = document.createElement("button"); button.id = "sound";
-const draw = () => { const on = heard(); button.textContent = on ? "Sound on" : "Turn sound on"; button.setAttribute("aria-pressed", on); };
+const button = document.createElement("button"); button.id = "sound"; button.type = "button"; button.setAttribute("role", "switch"); button.setAttribute("aria-label", "Sound");
+button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="cut" d="m17 9.500 5 5m0-5-5 5"/></svg><span></span>';
+const draw = () => { const on = heard(); button.lastChild.textContent = on ? "Sound on" : "Sound off"; button.setAttribute("aria-checked", on); };
 button.addEventListener("click", () => {
   muted = heard(); try { localStorage.setItem(KEY, muted ? "off" : "on"); } catch {}
   if (muted) { level(); draw(); } else wake();
@@ -54,7 +55,7 @@ function thump(from, to, loud, len) {
 }
 
 export const sound = {
-  attach(after) { after.after(button); draw(); const d = document.querySelector("dialog"); if (d) new MutationObserver(() => ctx && level()).observe(d, { attributes: true, attributeFilter: ["open"] }); },
+  attach(bar) { bar.append(button); draw(); const d = document.querySelector("dialog"); if (d) new MutationObserver(() => ctx && level()).observe(d, { attributes: true, attributeFilter: ["open"] }); },
   // speed: how far the hand moved, x: where, 0 to 1
   wipe(speed, x) {
     if (!heard()) return; const t = ctx.currentTime, s = clamp(speed / 26, 0, 1), g = dustGain.gain;

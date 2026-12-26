@@ -126,6 +126,9 @@ if (!calm) {
   // The headline waits until the card has left the shelf.
   const intro = gsap.timeline({ paused: true }).from(".hero h1 b", { yPercent: 115, rotation: 3, transformOrigin: "0 100%", duration: 1.3, stagger: .1, ease: "expo.out" }).from(".hero aside", { autoAlpha: 0, duration: 1.2 }, .5);
 
+  // The opening stays in place while you scroll through it. hero.js reads how far you are.
+  const hero = document.querySelector(".hero"), run = window.ScrollTrigger.create({ trigger: hero, start: () => hero.offsetHeight > innerHeight + 1 ? "bottom bottom" : "top top", end: "+=200%", pin: true, invalidateOnRefresh: true });
+
   const [a, b, c] = document.querySelectorAll(".chip p");
   gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".chip", start: "top top", end: "+=260%", pin: true, scrub: .8 } })
     .fromTo(".chip .far", { scale: .72, rotation: -14 }, { scale: 3.4, rotation: 6, duration: 6, ease: "power2.in" }, 0)
@@ -151,7 +154,7 @@ if (!calm) {
   gsap.from(".follow img", { xPercent: 45, rotation: 14, ease: "none", scrollTrigger: { trigger: ".follow", start: "top bottom", end: "bottom bottom", scrub: .5 } });
   gsap.from("footer .mark i", { xPercent: 30, ease: "none", scrollTrigger: { trigger: "footer", start: "top bottom", end: "bottom bottom", scrub: .8 } });
 
-  import("./hero.js").then(h => h.start(intro)).catch(e => { intro.play(); document.querySelector(".shelf").remove(); console.warn("The 3D card could not start, so its photo is shown.", e); $("stage").remove(); document.querySelector(".still").style.display = "block"; });
+  import("./hero.js").then(h => h.start(intro, run)).catch(e => { console.warn("The 3D card could not start, so the plain version is shown.", e); plain(hero, run, intro); });
   document.fonts.ready.then(() => ScrollTrigger.refresh()); addEventListener("load", () => { ScrollTrigger.refresh(); if (location.hash.length > 1) (document.getElementById(location.hash.slice(1)) || ($("t" + location.hash.replace("#", "-")) && $("do")))?.scrollIntoView(); });
 }
 
@@ -161,3 +164,12 @@ const unlock = jump => { free.classList.remove("locked"); try { localStorage.set
 if (!unlocked()) free.classList.add("locked");
 $("follow-get").addEventListener("click", () => setTimeout(unlock, 300, true)); $("already").addEventListener("click", () => unlock(true));
 setup.querySelector(".own-risk a").addEventListener("click", () => setup.close());
+
+// Without a graphics chip there is no 3D: a photo of the card, with the same button, scroll and chat.
+async function plain(hero, run, intro) {
+  const [{ play, stop, guide }, { sound }] = await Promise.all([import("./demo.js"), import("./sound.js")]), plugin = $("plugin"), walk = guide(run); let on = false, rest = 0;
+  document.querySelector(".shelf").remove(); $("stage").remove(); document.querySelector(".still").loading = "eager"; hero.classList.add("ready", "clean", "plain"); intro.play(); plugin.hidden = false; sound.attach(hero.querySelector(".top"));
+  const go = () => { if (on) return; on = true; plugin.hidden = true; hero.classList.add("docked"); sound.clunk(); play(() => {}); };
+  plugin.addEventListener("click", go); $("again").addEventListener("click", () => { stop(); on = false; rest = Date.now() + 1200; plugin.hidden = false; hero.classList.remove("docked"); });
+  setInterval(() => { if (!on && run.progress > .2 && scrollY < run.end && Date.now() > rest) go(); walk(on); }, 200);
+}

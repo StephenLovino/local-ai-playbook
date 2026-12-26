@@ -1,7 +1,7 @@
 // The opening: a real photo of an RTX 3060 as a 3D object under a layer of dust that visitors wipe off.
 import * as THREE from "./vendor/three.module.min.js";
 import { sound } from "./sound.js";
-import { play, stop } from "./demo.js";
+import { play, stop, guide } from "./demo.js";
 
 const hero = document.querySelector(".hero"), canvas = document.getElementById("stage"), hint = document.getElementById("hint"), plugin = document.getElementById("plugin"), shelf = document.querySelector(".shelf");
 const W = 6, H = W * 1076 / 2400, FAN = [1855 / 2400, 1 - 376 / 1076], RING = 288 / 2400;       // the fan, measured in the photo
@@ -10,8 +10,13 @@ const small = matchMedia("(max-width:820px)"), clamp = THREE.MathUtils.clamp, le
 // The motherboard photo, scaled so its long slot is exactly as wide as the card's gold contacts. All measured in the two photos.
 const PX = W / 2400, S = PX * 670 / 565, GOLD = .5 - 885 / 1076, SLOT = [795, 1138], CROP = [390, 60, 2110, 1680];
 
-export async function start(intro) {
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+// Slower devices start with fewer pixels, and any device that can't keep up gets fewer as it goes.
+const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || !!navigator.connection?.saveData;
+
+export async function start(intro, run) {
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !weak, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });      // no graphics chip at all: page.js shows the plain version
+  const gl = renderer.getContext(), info = gl.getExtension("WEBGL_debug_renderer_info"), chip = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : "";
+  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(chip)) { renderer.dispose(); throw new Error("No graphics chip to draw with"); }
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, .1, 60), card = new THREE.Group(), pose = new THREE.Group();
   camera.position.z = 12; pose.add(card); scene.add(pose);
 
@@ -42,12 +47,14 @@ export async function start(intro) {
         if(ring>0.&&(speed>.001||abs(turn)>.001)){vec3 b=vec3(0.);for(int i=0;i<9;i++)b+=spin(q,turn+speed*.011*float(i));c=mix(c,b/9.,ring);}
         float l=exp(-dot((v-light)*A,(v-light)*A)*9.);
         c=pow(c,vec3(.92))*(.9+.42*l)+vec3(1.,.72,.62)*l*l*.04;
+        if(gone<.999){                                                                     // the dust is the costly part: skip it once it is gone
         float cloud=fbm(v*A*5.), fine=fbm(v*A*190.), speck=h(floor(v*A*900.)), lum=dot(t.rgb,vec3(.33)), hair=smoothstep(.80,.86,fbm(vec2(v.x*30.+cloud*9.,v.y*7.)*1.4));
         float left=texture2D(dust,v).r-gone*(1.25+.5*cloud);
         float k=smoothstep(.12,.62,left+(cloud-.5)*.55+(fine-.5)*.3);
         vec3 d=mix(vec3(.50,.455,.42),vec3(.86,.81,.76),fine*.8+speck*.16+cloud*.12)*(.62+.5*l+.55*lum+.12*v.y)+hair*.1;
         c=mix(c,d,k*clamp(.66+.24*cloud+.12*v.y,0.,.93));
         c+=vec3(.12,.10,.09)*k*(1.-k)*2.;                                                   // a small ridge where the cloth stopped
+        }
         gl_FragColor=vec4(c,t.a);
       }` }));
   card.add(front);
@@ -74,7 +81,7 @@ export async function start(intro) {
   board.visible = false; board.traverse(m => { m.renderOrder = -100; }); card.add(board);
 
   // Dust in the air: some always drifts, the rest is thrown up by wiping.
-  const N = small.matches ? 700 : 1500, DRIFT = 90, pos = new Float32Array(N * 3), vel = new Float32Array(N * 3), look = new Float32Array(N * 2), life = new Float32Array(N); let next = DRIFT;
+  const N = weak ? 400 : small.matches ? 700 : 1500, DRIFT = 90, pos = new Float32Array(N * 3), vel = new Float32Array(N * 3), look = new Float32Array(N * 2), life = new Float32Array(N); let next = DRIFT;
   const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("look", new THREE.BufferAttribute(look, 2));
   const rnd = s => (Math.random() - .5) * s;
   for (let i = 0; i < DRIFT; i++) { pos.set([rnd(13), rnd(8), rnd(6) + 1], i * 3); vel.set([rnd(.12), rnd(.08), 0], i * 3); look.set([.35 * Math.random() + .1, Math.random() * 1.3 + .5], i * 2); life[i] = 1; }
@@ -92,7 +99,7 @@ export async function start(intro) {
     }
   }
 
-  let last = null, touched = false, done = false, wipedAt = 0, stage = 0;      // stage 0: on the shelf, 1: in front of you, 2: in the PC
+  let last = null, touched = false, done = false, wipedAt = 0, stage = 0, ready = 0;      // stage 0: on the shelf, 1: in front of you, 2: in the PC
   function wipe(uv) {
     const x = uv.x * mask.width, y = (1 - uv.y) * mask.height, from = last || [x, y], far = Math.hypot(x - from[0], y - from[1]), R = small.matches ? 40 : 30;
     for (let s = 0; s <= far; s += 7) {
@@ -108,7 +115,7 @@ export async function start(intro) {
     }
   }
   function finish() {
-    if (done || stage < 1) return; done = true; hint.textContent = "Good as new."; hero.classList.add("clean"); plugin.hidden = false; gsap.from(plugin, { y: 30, autoAlpha: 0, scale: .9, duration: .7, ease: "back.out(1.8)", delay: .9 });
+    if (done || stage < 1) return; done = true; ready = performance.now() + 1500; demo?.kill(); hint.textContent = "Good as new."; hero.classList.add("clean"); plugin.hidden = false; gsap.fromTo(plugin, { y: 30, autoAlpha: 0, scale: .9, transition: "none" }, { y: 0, autoAlpha: 1, scale: 1, duration: .7, ease: "back.out(1.8)", delay: .6, clearProps: "all" });
     sound.burst();
     for (let k = 0; k < 24; k++) puff({ x: Math.random(), y: Math.random() }, rnd(.5), rnd(.3), small.matches ? 12 : 26, 7);
     gsap.to(u.gone, { value: 1, duration: 1.5, ease: "power2.out" }); gsap.to(u.speed, { value: 17, duration: 3.2, ease: "power2.in" });
@@ -116,9 +123,9 @@ export async function start(intro) {
   }
 
   // The card goes into the board, the headline makes room, and the chat starts.
-  const dock = { p: 0, gap: 3.4 }, intoPC = () => {
+  let docking; const walk = guide(run), dock = { p: 0, gap: 3.4 }, intoPC = () => {
     if (stage !== 1 || !done) return; stage = 2; board.visible = true; plugin.hidden = true; hero.classList.add("docked");
-    gsap.timeline()
+    docking = gsap.timeline()
       .to(".hero h1, .hero aside", { autoAlpha: 0, y: -30, duration: .5, ease: "power2.in" }, 0)
       .to(dock, { p: 1, duration: 1.5, ease: "expo.inOut" }, .1).to(shadow.material.uniforms.fade, { value: 0, duration: .8 }, .1)
       .to(dock, { gap: .55, duration: 1.5, ease: "expo.out" }, .5)
@@ -129,7 +136,7 @@ export async function start(intro) {
       .add(() => { play(own => { gsap.to(glow, { value: own ? 2.2 : 1, duration: .6 }); gsap.to(u.speed, { value: own ? 17 : 5, duration: 1.6 }); }); gsap.from("#demo", { x: small.matches ? 0 : 90, y: small.matches ? 90 : 0, autoAlpha: 0, duration: .9, ease: "expo.out" }); gsap.to(u.speed, { value: 5, duration: 2 }); }, 3);
   };
   const again = () => {
-    stop(); hero.classList.remove("docked"); stage = 1; plugin.hidden = false; gsap.set(plugin, { clearProps: "all" });
+    stop(); hero.classList.remove("docked"); stage = 1; ready = performance.now() + 2600; plugin.hidden = false; gsap.set(plugin, { clearProps: "all" });
     gsap.to(glow, { value: 0, duration: .3 }); gsap.to(dock, { gap: 3.4, duration: .9, ease: "power3.in", onComplete: () => { if (stage === 1) board.visible = false; } }); gsap.to(dock, { p: 0, duration: 1.2, ease: "expo.inOut", delay: .3 });
     gsap.to(shadow.material.uniforms.fade, { value: 1, duration: .8, delay: .6 }); gsap.to(".hero h1, .hero aside", { autoAlpha: 1, y: 0, duration: .8, delay: .7 }); plugin.focus({ preventScroll: true });
   };
@@ -144,9 +151,18 @@ export async function start(intro) {
   });
   hero.addEventListener("pointerleave", () => { last = null; });
 
-  let home, pc, old; const out = { t: 0 };
+  // Scrolling does every step as well: dust off, into the PC, then over to local AI.
+  function follow() {
+    const p = run.progress; if (p < .05 || scrollY > run.end + innerHeight * .35) return;
+    if (stage === 0) present.timeScale(2);
+    else if (!done) { if (p > .1) finish(); }
+    else if (stage === 1) { if (p > .28 && performance.now() > ready) intoPC(); }
+    else if (p > .5) docking.timeScale(1.6);                            // someone scrolling fast gets the short version
+  }
+
+  let home, pc, old, quality = 1; const out = { t: 0 };
   function size() {
-    box = canvas.getBoundingClientRect(); renderer.setPixelRatio(Math.min(devicePixelRatio, small.matches ? 1.75 : 2)); renderer.setSize(box.width, box.height, false);
+    box = canvas.getBoundingClientRect(); renderer.setPixelRatio(Math.max(.6, Math.min(devicePixelRatio, weak ? 1.25 : small.matches ? 1.75 : 2) * quality)); renderer.setSize(box.width, box.height, false);
     camera.aspect = box.width / box.height; camera.updateProjectionMatrix(); px.value = renderer.getPixelRatio() * box.height / 620;
     const vh = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(16)), vw = vh * camera.aspect;
     const m = small.matches, k = m ? Math.min(vw * 1.12 / W, vh * (box.height < 620 ? .2 : .27) / H) : Math.min(vw * .66 / W, vh * .56 / H), at = (x, y, s) => ({ x, y, s });
@@ -165,13 +181,22 @@ export async function start(intro) {
     .to(shelf, { scale: 2.3, duration: 2, ease: "expo.inOut" }, 1.1).to(shelf, { autoAlpha: 0, duration: .8, ease: "power1.inOut" }, 1.8)
     .add(() => intro.play(), 2.1)
     .add(() => { stage = 1; hero.classList.add("live"); if (!touched) demo = gsap.to(hand, { t: 1, duration: 1.5, delay: .7, ease: "sine.inOut", onUpdate() { if (!touched) wipe({ x: .06 + hand.t * .5, y: .63 + Math.sin(hand.t * 9) * .07 }); }, onComplete() { last = null; } }); }, 2.7);
-  if (scrollY > innerHeight * .5) present.progress(1);                 // opened further down the page: skip the show
-  gsap.to(away, { p: 1, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: .6 } });
+  if (scrollY > run.end) present.progress(1);                 // opened further down the page: skip the show
+  gsap.to(away, { p: 1, ease: "none", scrollTrigger: { start: () => run.end, end: () => run.end + innerHeight, invalidateOnRefresh: true, scrub: .6 } });
 
-  let on = true, t0 = performance.now(), time = 0; new IntersectionObserver(([e]) => { on = e.isIntersecting; if (!on) sound.fan(0, 0); t0 = performance.now(); if (on) requestAnimationFrame(frame); }).observe(hero);
-  let queued = false;
+  let on = true, t0 = performance.now(), time = 0; new IntersectionObserver(([e]) => { on = e.isIntersecting; if (!on) sound.fan(0, 0); t0 = performance.now(); if (on) draw(); }).observe(hero);
+  // One loop only, however often it is asked for.
+  let pending = 0; const draw = () => { if (!pending) pending = requestAnimationFrame(frame); };
+  // Too slow for a while: draw fewer pixels. If that doesn't help, the pixels weren't the problem, so go back.
+  let count = 0, spent = 0, before = 0, slow = 0, settled = false;
+  function measure(ms) {
+    if (settled || ms > 2000) return; spent += ms; if (++count < 24 && spent < 900) return; const mean = spent / count; count = spent = 0;
+    if (before && mean > before * .92) { quality /= .7; settled = true; size(); return; }
+    before = 0; slow = mean > 23 ? slow + 1 : 0;
+    if (slow > 1 || mean > 60) { slow = 0; if (quality < .4) { settled = true; return; } before = mean; quality *= .7; size(); }
+  }
   function frame(now) {
-    queued = false; if (!on) return; const dt = Math.min(.05, (now - t0) / 1000); t0 = now; time += dt;
+    pending = 0; if (!on) return; measure(now - t0); const dt = Math.min(.05, Math.max(0, now - t0) / 1000); t0 = now; time += dt; follow(); walk(stage === 2);
     u.turn.value -= u.speed.value * dt; sound.fan(u.speed.value, Math.max(0, 1 - away.p * 1.15));
     const t = out.t, d = dock.p, mix = (a, b, c) => lerp(lerp(a, b, t), c, d);
     pose.position.set(mix(old.x, home.x, pc.x), mix(old.y, home.y, pc.y), 0); pose.scale.setScalar(mix(old.s, home.s, pc.s));
@@ -187,9 +212,9 @@ export async function start(intro) {
       pos[j] += (vel[j] + Math.sin(time * 1.3 + i) * .05) * dt; pos[j + 1] += vel[j + 1] * dt; pos[j + 2] += vel[j + 2] * dt;
     }
     geo.attributes.position.needsUpdate = geo.attributes.look.needsUpdate = true;
-    renderer.render(scene, camera); if (!queued) { queued = true; requestAnimationFrame(frame); }
+    renderer.render(scene, camera); draw();
   }
-  requestAnimationFrame(frame); hero.classList.add("ready");
-  sound.attach(hint);
+  draw(); hero.classList.add("ready");
+  sound.attach(hero.querySelector(".top"));
   hint.addEventListener("click", finish);                            // also works without a pointer that can wipe
 }
