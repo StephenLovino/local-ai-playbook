@@ -27,6 +27,11 @@ are still better at the hardest work. You just don't need one for everything.
 
 Every guide has a prompt you can paste into your AI, so it can walk you through the setup.
 
+## Made something? Show people
+
+- **[BestShot](https://bestshot.site)**: my free screen recorder and screenshot app, an alternative to Loom and CleanShot X for Mac and Windows. It zooms in where you click and makes captions on your own computer.
+- **[AHA Social Planner](https://www.aha-innovations.com/?am_id=stephenj)**: write a post once and publish it to Facebook, Instagram, LinkedIn and TikTok. The planner is $0 a month, but it asks for a card, and extras such as AI captions are pay-per-use. This is my referral link, so I may earn a commission.
+
 ## What's in here
 
 - `guides/`: the guides above
@@ -50,4 +55,4 @@ The code and guides are [MIT](LICENSE). The website also contains work by others
  The AI models have their own licences; each guide links to them.
 
 Made by [Stephen Lovino](https://github.com/StephenLovino). I test this stuff so you don't have to.
-- **Logos and brand names** belong to their owners. This project isn't affiliated with any of them.
+- **Logos and brand names** belong to their owners. BestShot is my own app, and the AHA link is a referral link. This project isn't affiliated with any of the others.
